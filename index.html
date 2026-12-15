@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>阿里山 3 天 2 夜慢旅手帳｜完整版</title>
+  <title>阿里山 3 天 2 夜慢旅手帳｜最終完整版 v3.1</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
@@ -406,6 +406,67 @@
       border-radius: 999px;
       border: 1px solid #b8e3cb;
       white-space: nowrap;
+    }
+
+    /* Ticket Timeline Summary Box */
+    .ticket-box {
+      background: #fff9eb;
+      border: 1.5px solid #f4cc6c;
+      border-radius: 16px;
+      padding: 13px 14px;
+      margin-bottom: 14px;
+    }
+
+    .ticket-box-title {
+      font-size: 14px;
+      font-weight: 900;
+      color: #8a4b08;
+      margin: 0 0 9px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ticket-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .ticket-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 12.6px;
+      line-height: 1.5;
+      color: #4b3d26;
+    }
+
+    .ticket-date {
+      flex: 0 0 auto;
+      font-size: 11.4px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 8px;
+      background: #fde68a;
+      color: #78350f;
+      white-space: nowrap;
+      margin-top: 1px;
+    }
+
+    .ticket-date.urgent {
+      background: #fecaca;
+      color: #991b1b;
+    }
+
+    .ticket-date.hot {
+      background: #fed7aa;
+      color: #9a3412;
+    }
+
+    .ticket-date.chill {
+      background: #dcfce7;
+      color: #166534;
     }
 
     /* Prep Checklist Dashed Cards */
@@ -1053,12 +1114,12 @@
 <body>
 
   <!-- Embedded default state for exported updates -->
-  <script id="embedded-state" type="application/json">{"version":"v3.0","prep":{},"statuses":{},"edits":{},"customStops":{"day1":[],"d2-plan-a":[],"d2-plan-b":[],"d3-plan-1":[],"d3-plan-2":[],"d3-plan-3":[]}}</script>
+  <script id="embedded-state" type="application/json">{"version":"v3.1","prep":{},"statuses":{},"edits":{},"customStops":{"day1":[],"d2-plan-a":[],"d2-plan-b":[],"d3-plan-1":[],"d3-plan-2":[],"d3-plan-3":[]}}</script>
 
   <!-- Sticky Quick Navigation -->
   <nav class="sticky-nav" aria-label="快速跳轉導覽列">
     <div class="sticky-nav-inner">
-      <a class="nav-pill pill-prep" href="#prep">✅ 行前準備</a>
+      <a class="nav-pill pill-prep" href="#prep">✅ 搶票＆準備</a>
       <a class="nav-pill pill-nav" href="#nav-guide">🧭 台18導航</a>
       <a class="nav-pill pill-d1" href="#day1">Day 1</a>
       <a class="nav-pill pill-d2" href="#day2">Day 2</a>
@@ -1088,7 +1149,7 @@
       <div class="washi-bar"></div>
       <div class="hero-grid">
         <div>
-          <div class="hero-kicker">ALISHAN, TAIWAN <span class="ver-pill">最終完整版 v3.0</span></div>
+          <div class="hero-kicker">ALISHAN, TAIWAN <span class="ver-pill">最終完整版 v3.1</span></div>
           <h1 class="hero-title" data-editable="hero-title">阿里山</h1>
           <div class="hero-sub" data-editable="hero-sub">3 天 2 夜慢旅手帳｜2027/1/21 (四) – 1/23 (六)</div>
           <div class="stay-pill">
@@ -1129,9 +1190,9 @@
       </div>
 
       <div class="hero-badges">
-        <span class="mini-chip">🚗 台 18 線全段 5 區導航</span>
-        <span class="mini-chip">🍵 佐一茶屋 63.7K ＆ 古厝茶席</span>
-        <span class="mini-chip">✏️ 支援線上更新＆匯出新檔</span>
+        <span class="mini-chip">🚂 林鐵時刻已校對 13:21 回程</span>
+        <span class="mini-chip">⏰ 最新搶票行事曆</span>
+        <span class="mini-chip">🚗 台 18 線 5 區防呆導航</span>
       </div>
 
       <div class="legend">
@@ -1145,11 +1206,46 @@
       </div>
     </section>
 
-    <!-- Pre-trip Checklist (7 items matching full Alishan reservation guide) -->
+    <!-- Pre-trip Checklist & Ticket Timeline -->
     <section class="card" id="prep">
       <div class="sec-header">
-        <h2 class="sec-title">✅ 預約進度＆行前準備</h2>
+        <h2 class="sec-title">✅ 搶票時間軸＆行前準備</h2>
         <span class="progress-badge" id="prep-progress">已完成 0 / 7</span>
+      </div>
+
+      <!-- Ticket Grabbing Timeline Box -->
+      <div class="ticket-box">
+        <div class="ticket-box-title">⏰ 關鍵搶票＆預約行事曆（建議直接設手機鬧鐘）</div>
+        <div class="ticket-grid">
+          <div class="ticket-row">
+            <span class="ticket-date urgent">現在立即</span>
+            <span>高鐵嘉義站租車、<strong>HANA 廚房</strong>（前 2 個月開放）、<strong>栩悅號</strong>套票、上網登記 1/22 <strong>眠月線</strong>。</span>
+          </div>
+          <div class="ticket-row">
+            <span class="ticket-date hot">12/23 (三)</span>
+            <span><strong>1/22 眠月線抽籤日</strong>；特富野「飛鼠咖啡」開放下月 FB/IG 預約。</span>
+          </div>
+          <div class="ticket-row">
+            <span class="ticket-date hot">12/24 (四) 00:00</span>
+            <span><strong>高鐵 1/21 (四) 去程</strong>開搶（嘉義站）。</span>
+          </div>
+          <div class="ticket-row">
+            <span class="ticket-date hot">12/25 (五) 00:00</span>
+            <span><strong>高鐵 1/23 (六) 回程</strong>開搶（週五開放至四週後週日）。</span>
+          </div>
+          <div class="ticket-row">
+            <span class="ticket-date">12 月下旬</span>
+            <span>預約餐廳與茶席（前 2～4 週）：<strong>游芭絲</strong>、<strong>夢蝶晚餐</strong>、<strong>佐一茶屋</strong>、<strong>英迪格 ton'u</strong>、<strong>林園製茶</strong>。</span>
+          </div>
+          <div class="ticket-row">
+            <span class="ticket-date urgent">1/8 (五) 06:00</span>
+            <span><strong>林鐵本線 1/23 (六) 奮起湖 ↔ 十字路</strong>開搶（實測可線上勾選去回程對號座，須約 10 分鐘內線上刷卡）。</span>
+          </div>
+          <div class="ticket-row">
+            <span class="ticket-date chill">免搶票</span>
+            <span>森林遊樂區<strong>純入園電子全票</strong>（出發前買）；園區內<strong>沼平線／神木線小火車當天現場買即可</strong>！</span>
+          </div>
+        </div>
       </div>
 
       <div class="prep-list">
@@ -1159,7 +1255,7 @@
             <input type="checkbox" class="prep-check" id="chk-1" />
           </div>
           <p class="prep-desc" data-editable="prep-1-desc">
-            高鐵嘉義站往返（<strong>1/21 去程 12/24 00:00</strong>、<strong>1/23 回程 12/25 00:00</strong> 開搶）；接近農曆年前，高鐵站自駕租車或包車建議提前 1～2 個月預訂。
+            高鐵嘉義站往返：<strong>1/21 去程 12/24 (四) 00:00 開搶</strong>、<strong>1/23 回程 12/25 (五) 00:00 開搶</strong>；接近農曆年前週末，高鐵站自駕租車建議現在就先訂好。
           </p>
           <div class="btn-row">
             <a class="pill-btn" href="https://irs.thsrc.com.tw/" target="_blank" rel="noopener">台灣高鐵訂票 ↗</a>
@@ -1204,7 +1300,7 @@
             <input type="checkbox" class="prep-check" id="chk-4" />
           </div>
           <p class="prep-desc" data-editable="prep-4-desc">
-            眠月線每日限額 350 人，<strong>1/22 入園於 12/23 (三) 抽籤</strong>（出發前 5～60 天須先上網登記）；若想加搭「<strong>栩悅號</strong>（1/22 阿里山↔二萬平）」須提前 1～2 個月查詢套票（福森號週日一發車錯開）。
+            眠月線每日限額 350 人，<strong>1/22 入園於 12/23 (三) 抽籤</strong>（現在就要先上網登記）；若想加搭「<strong>栩悅號</strong>（1/22 阿里山↔二萬平）」須提前 1～2 個月查詢套票（福森號週日一發車錯開）。
           </p>
           <div class="btn-row">
             <a class="pill-btn" href="https://pa.forest.gov.tw/" target="_blank" rel="noopener">眠月線入園申請 ↗</a>
@@ -1214,14 +1310,17 @@
 
         <div class="prep-item" data-prep-id="prep-5">
           <div class="prep-top">
-            <label class="prep-name" for="chk-5">5. Day 3 林鐵本線車票（奮起湖 ↔ 十字路）</label>
+            <label class="prep-name" for="chk-5">5. Day 3 林鐵本線對號座（奮起湖 ↔ 十字路）</label>
             <input type="checkbox" class="prep-check" id="chk-5" />
           </div>
           <p class="prep-desc" data-editable="prep-5-desc">
-            Day 3 若走林鐵短程來回（11:30 去 / 13:50 回），<strong>1/23 車票於 1/8 (五) 06:00</strong> 準時開放網路搶票，班次少極搶手！
+            <strong>2027/1/8 (五) 06:00 準時開搶</strong>！實測可於官網選「<strong>本線(嘉義-阿里山)</strong>」並勾選「<strong>訂購去回程</strong>」：<br />
+            • 去程 1 車次：<strong>11:30 奮起湖開 ➔ 12:00 到十字路</strong><br />
+            • 回程 2 車次：<strong>13:21 十字路開 ➔ 13:50 返抵奮起湖</strong><br />
+            ⚠️ 2026 新制：備妥所有乘客身分證字號與信用卡，訂票後須於<strong>約 10 分鐘內立即線上付款</strong>（逾期取消，單月 3 次未付將停權 6 個月）。
           </p>
           <div class="btn-row">
-            <a class="pill-btn" href="https://afrts.forest.gov.tw/" target="_blank" rel="noopener">林鐵網路訂票 ↗</a>
+            <a class="pill-btn orange" href="https://afrts.forest.gov.tw/" target="_blank" rel="noopener">🚂 林鐵網路訂票系統 ↗</a>
           </div>
         </div>
 
@@ -1232,8 +1331,8 @@
           </div>
           <p class="prep-desc" data-editable="prep-6-desc">
             • <strong>林園製茶・石棹古厝茶席</strong>（2～4 人約 $500／位，離英迪格 10 分鐘）<br />
-            • <strong>來吉 HANA 廚房</strong>（每日 11:00／12:45／14:30 三場次，提前 2 個月開放訂位，可順便預訂手作麵包）<br />
-            • 咖啡迷加選：<strong>飛鼠咖啡 Peisu Coffee</strong>（特富野部落，FB/IG 前一個月預約）
+            • <strong>來吉 HANA 廚房</strong>（每日 11:00／12:45／14:30 三場次，提前 2 個月開放，現在就能訂 1/23 並順便預訂手作麵包）<br />
+            • 咖啡迷加選：<strong>飛鼠咖啡 Peisu Coffee</strong>（特富野部落，FB/IG 前一個月約 12/23 開放預約）
           </p>
           <div class="btn-row">
             <a class="pill-btn" href="https://www.google.com/maps/search/?api=1&query=%E6%9E%97%E5%9C%92%E8%A3%BD%E8%8C%B6+%E7%9F%B3%E6%A3%B9" target="_blank" rel="noopener">林園製茶 ↗</a>
@@ -1244,11 +1343,11 @@
 
         <div class="prep-item" data-prep-id="prep-7">
           <div class="prep-top">
-            <label class="prep-name" for="chk-7">7. 森林遊樂區電子門票＆冬季防寒裝備</label>
+            <label class="prep-name" for="chk-7">7. 森林遊樂區「純入園電子票」＆冬季裝備</label>
             <input type="checkbox" class="prep-check" id="chk-7" />
           </div>
           <p class="prep-desc" data-editable="prep-7-desc">
-            出發前網購「森林好好玩」電子票掃 QR Code 入園更優惠快速；1 月底清晨 <strong>0°C～5°C</strong>，備齊防風羽絨衣、毛帽、手套、暖暖包、止滑鞋、泳衣與暈車藥。
+            在「森林好好玩」<strong>只單買「純入園全票」即可</strong>（別買祝山線或反方向神木線套票）；園區內的<strong>沼平線與神木線小火車當天現場買票即可</strong>，免搶票更有彈性！1 月底清晨 <strong>0°C～5°C</strong>，帶齊防風羽絨衣、毛帽、手套、暖暖包、止滑鞋、泳衣與暈車藥。
           </p>
           <div class="btn-row">
             <a class="pill-btn" href="https://forestpass.welcometw.com/" target="_blank" rel="noopener">森林好好玩電子票 ↗</a>
@@ -1439,7 +1538,7 @@
           <div class="cat-dot cat-stay">住</div>
           <div class="stop-main">
             <span class="stop-time" data-editable="d1-t5">17:45</span>
-            <h3 class="stop-name"><span data-editable="d1-n5">夢蝶民宿 Siddhartha Guesthouse</span><button class="status-pill" data-status-id="st-mengdie" data-status="booked" type="button">已訂</button></h3>
+            <h3 class="stop-name"><span data-editable="d1-n5">夢蝶民宿 Siddhartha Guesthouse</span><button class="status-pill" data-status-id="st-mengdie" data-status="booked" type="button">已訂 ✓</button></h3>
             <p class="stop-desc" data-editable="d1-d5">台 18 線 57.6K 龍頭 28 號！晚餐主打老闆自種有機野菜自助小火鍋（冬天超暖胃，記得確認晚餐加訂）；晚上天氣清朗時戶外即可賞星。</p>
           </div>
           <div class="stop-action">
@@ -1517,7 +1616,7 @@
             <div class="stop-main">
               <span class="stop-time" data-editable="d2a-t3">09:45 – 13:15</span>
               <h3 class="stop-name"><span data-editable="d2a-n3">阿里山國家森林遊樂區（省力經典線）</span><button class="status-pill" data-status-id="st-park" data-status="unbooked" type="button">未訂</button></h3>
-              <p class="stop-desc" data-editable="d2a-d3">搭沼平線小火車至沼平車站 ➔ 天空步道、姊妹潭、受鎮宮 ➔ 巨木群棧道賞千年紅檜神木 ➔ 神木車站搭小火車返站。（選配：下午可改加搭 <strong>栩悅號</strong> 阿里山↔二萬平晚霞往復）</p>
+              <p class="stop-desc" data-editable="d2a-d3">買純入園電子票掃碼入園！<strong>沼平線／神木線小火車當天現場購票即可（免提前搶票）</strong>：阿里山站搭沼平線上去 ➔ 順下坡逛天空步道、姊妹潭、受鎮宮、巨木群棧道 ➔ 神木車站搭小火車返站。（選配：下午可加搭 <strong>栩悅號</strong> 阿里山↔二萬平晚霞往復）</p>
             </div>
             <div class="stop-action">
               <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E9%98%BF%E9%87%8C%E5%B1%B1%E5%9C%8B%E5%AE%B6%E6%A3%AE%E6%9E%97%E9%81%8A%E6%A8%82%E5%8D%80" target="_blank" rel="noopener">Google</a>
@@ -1552,7 +1651,7 @@
             <div class="cat-dot cat-stay">住</div>
             <div class="stop-main">
               <span class="stop-time" data-editable="d2a-t5">16:00 / 18:00 晚餐</span>
-              <h3 class="stop-name"><span data-editable="d2a-n5">入住阿里山英迪格酒店＆ton'u 粟餐廳</span><button class="status-pill" data-status-id="st-tonu" data-status="unbooked" type="button">晚餐未訂</button></h3>
+              <h3 class="stop-name"><span data-editable="d2a-n5">入住阿里山英迪格酒店＆ton'u 粟餐廳</span><button class="status-pill" data-status-id="st-tonu" data-status="unbooked" type="button">未訂</button></h3>
               <p class="stop-desc" data-editable="d2a-d5">換上泳衣直衝頂樓（R 樓）無邊際溫水戲水池與熱水池賞雲霧晚霞！18:00 於館內 <strong>ton'u 粟餐廳</strong>享用主餐搭 Semi-Buffet（務必透過 TableCheck 或致電提前訂位）。</p>
             </div>
             <div class="stop-action">
@@ -1587,8 +1686,8 @@
             <div class="cat-dot cat-play">玩</div>
             <div class="stop-main">
               <span class="stop-time" data-editable="d2b-t2">08:15 – 15:15</span>
-              <h3 class="stop-name"><span data-editable="d2b-n2">眠月線秘境健行（沼平車站起登）</span><button class="status-pill" data-status-id="st-mianyue" data-status="pending" type="button">待抽籤</button></h3>
-              <p class="stop-desc" data-editable="d2b-d2">沿廢棄森林鐵道穿越 24 座高空橋樑與 12 座隧道！全程來回約 18～19 公里（需 6～8 小時），須通過一處拉繩崩壁；若想留力氣泡湯，走到精華的「第 22 號橋樑」折返約 5 小時即可完成。</p>
+              <h3 class="stop-name"><span data-editable="d2b-n2">眠月線秘境健行（沼平車站起登）</span><button class="status-pill" data-status-id="st-mianyue" data-status="pending" type="button">待定</button></h3>
+              <p class="stop-desc" data-editable="d2b-d2">沿廢棄森林鐵道穿越 24 座高空橋樑與 12 座隧道！全程來回約 18～19 公里（需 6～8 小時），須通過一處拉繩崩壁；若想留力氣泡湯，走到精華的「第 22 號橋樑」折返約 5 小時即可完成。（12/23 抽籤）</p>
             </div>
             <div class="stop-action">
               <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E6%B2%BC%E5%B9%B3%E8%BB%8A%E7%AB%99" target="_blank" rel="noopener">沼平車站</a>
@@ -1641,9 +1740,9 @@
         <div class="stop-row">
           <div class="cat-dot cat-stay">住</div>
           <div class="stop-main">
-            <span class="stop-time" data-editable="d3-t0">06:30 – 10:30</span>
+            <span class="stop-time" data-editable="d3-t0">06:30 – 10:15</span>
             <h3 class="stop-name"><span data-editable="d3-n0">英迪格 R 樓頂樓日出＆悠閒早餐</span></h3>
-            <p class="stop-desc" data-editable="d3-d0">搭電梯直接上頂樓等日出，飯店備有熱飲與簡單麵包；看完還能回房補眠、慢慢吃早餐，享受慢活退房時光。</p>
+            <p class="stop-desc" data-editable="d3-d0">搭電梯直接上頂樓等日出，飯店備有熱飲與簡單麵包；看完回房補眠、慢慢吃早餐。（搭 11:30 林鐵建議 <strong>10:15～10:30</strong> 退房出發避開車潮）</p>
           </div>
           <div class="stop-action">
             <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E9%98%BF%E9%87%8C%E5%B1%B1%E8%8B%B1%E8%BF%AA%E6%A0%BC%E9%85%92%E5%BA%97" target="_blank" rel="noopener">Google</a>
@@ -1653,35 +1752,40 @@
 
       <!-- Day 3 Plan Switcher -->
       <div class="plan-tabs" role="tablist" aria-label="Day 3 行程方案切換">
-        <button class="plan-tab active" data-group="d3" data-target="d3-plan-1" type="button">🚂 林鐵本線<br /><small>＋奮起湖</small></button>
+        <button class="plan-tab active" data-group="d3" data-target="d3-plan-1" type="button">🚂 林鐵本線<br /><small>11:30–13:50</small></button>
         <button class="plan-tab" data-group="d3" data-target="d3-plan-2" type="button">🍵 石棹茶席<br /><small>＋奮起湖</small></button>
         <button class="plan-tab" data-group="d3" data-target="d3-plan-3" type="button">🥖 HANA廚房<br /><small>部落秘境</small></button>
       </div>
 
-      <!-- DAY 3 PLAN 1 -->
+      <!-- DAY 3 PLAN 1 (Timetable Corrected: 11:30–12:00 / 13:21–13:50) -->
       <div class="plan-pane active" id="d3-plan-1">
         <div class="timeline" data-list="d3-plan-1">
           <div class="stop-row">
             <div class="cat-dot cat-train">鐵</div>
             <div class="stop-main">
-              <span class="stop-time" data-editable="d31-t1">11:30 – 14:30</span>
+              <span class="stop-time" data-editable="d31-t1">11:30 – 13:50（時刻已校對）</span>
               <h3 class="stop-name"><span data-editable="d31-n1">阿里山林鐵本線：奮起湖 ↔ 十字路來回</span><button class="status-pill" data-status-id="st-train" data-status="unbooked" type="button">未訂</button></h3>
-              <p class="stop-desc" data-editable="d31-d1">10:30 退房把車停在奮起湖車站周邊，搭 <strong>11:30 去程</strong>至十字路車站（12:00 抵達），在小站逛逛拍火車、喝愛玉吃點心，再搭 <strong>13:50 回程</strong>返回奮起湖（14:30 到站）。（車票 1/8 06:00 開搶）</p>
+              <p class="stop-desc" data-editable="d31-d1">
+                10:15～10:30 退房，<strong>導航直設「奮起湖第一停車場」</strong>（避開老街前窄路）。<br />
+                • 去程（1 車次）：<strong>11:30 奮起湖開 ➔ 12:00 到十字路</strong>（途經秘境多林站）<br />
+                • 停留約 1 小時 20 分：逛小聚落、吃野生愛玉／十字鳴心咖啡、近距離拍火車<br />
+                • 回程（2 車次）：<strong>13:21 十字路開 ➔ 13:50 返抵奮起湖</strong>（⚠️ 1/8 06:00 準時搶對號座去回程）
+              </p>
             </div>
             <div class="stop-action">
-              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E5%A5%AE%E8%B5%B7%E6%B9%96%E8%BB%8A%E7%AB%99" target="_blank" rel="noopener">奮起湖站</a>
+              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E5%A5%AE%E8%B5%B7%E6%B9%96%E7%AC%AC%E4%B8%80%E5%81%9C%E8%BB%8A%E5%A0%B4" target="_blank" rel="noopener">第一停車場</a>
               <a class="map-btn" style="background:#0f766e;" href="https://www.google.com/maps/search/?api=1&query=%E5%8D%81%E5%AD%97%E8%B7%AF%E8%BB%8A%E7%AB%99" target="_blank" rel="noopener">十字路站</a>
             </div>
           </div>
 
-          <div class="arrow-divider"><span class="arrow-icon">↓</span><span class="transit-pill">步行 3 分鐘逛老街買伴手禮</span></div>
+          <div class="arrow-divider"><span class="arrow-icon">↓</span><span class="transit-pill">13:50 回到奮起湖 ➔ 悠閒逛老街買伴手禮</span></div>
 
           <div class="stop-row">
             <div class="cat-dot cat-eat">吃</div>
             <div class="stop-main">
-              <span class="stop-time" data-editable="d31-t2">14:30 – 15:15</span>
-              <h3 class="stop-name"><span data-editable="d31-n2">奮起湖老街外帶美食</span></h3>
-              <p class="stop-desc" data-editable="d31-d2">帶上現烤百年檜木甜甜圈、鐵路便當、草仔粿或野生愛玉，準備輕鬆下山返程！</p>
+              <span class="stop-time" data-editable="d31-t2">13:50 – 15:00</span>
+              <h3 class="stop-name"><span data-editable="d31-n2">奮起湖老街＆老老街美食外帶</span></h3>
+              <p class="stop-desc" data-editable="d31-d2">還有整整 1 小時可以從容吃鐵路便當、買現烤百年檜木甜甜圈、草仔粿或逛老老街，約 15:00 準時啟程下山！</p>
             </div>
             <div class="stop-action">
               <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E5%A5%AE%E8%B5%B7%E6%B9%96%E8%80%81%E8%A1%97" target="_blank" rel="noopener">Google</a>
@@ -1694,7 +1798,7 @@
         </div>
       </div>
 
-      <!-- DAY 3 PLAN 2 (Updated with 林園製茶古厝茶席 & 飛鼠咖啡) -->
+      <!-- DAY 3 PLAN 2 -->
       <div class="plan-pane" id="d3-plan-2">
         <div class="timeline" data-list="d3-plan-2">
           <div class="stop-row">
@@ -1723,17 +1827,17 @@
             </div>
           </div>
 
-          <div class="arrow-divider"><span class="arrow-icon">↓</span><span class="transit-pill">開車・約 10–15 分（169 縣道）</span></div>
+          <div class="arrow-divider"><span class="arrow-icon">↓</span><span class="transit-pill">開車・約 10–15 分（169 縣道・導航設第一停車場）</span></div>
 
           <div class="stop-row">
             <div class="cat-dot cat-eat">吃</div>
             <div class="stop-main">
               <span class="stop-time" data-editable="d32-t3">12:45 – 15:00</span>
               <h3 class="stop-name"><span data-editable="d32-n3">奮起湖老街＆奮起湖老老街（下腳店仔）</span></h3>
-              <p class="stop-desc" data-editable="d32-d3">品嚐經典鐵路便當、檜木甜甜圈與野生愛玉，逛完老車庫後往下走一小段到靜謐古樸的「奮起湖老老街」散步。<br />☕ <em>咖啡迷替代加選：</em>改預約特富野部落<strong>「飛鼠咖啡 Peisu Coffee」</strong>（全預約制，距石棹約 25–30 分）。</p>
+              <p class="stop-desc" data-editable="d32-d3">導航直設「奮起湖第一停車場」最好停！品嚐經典鐵路便當、檜木甜甜圈與野生愛玉，逛完車庫後往下走一小段到靜謐古樸的「奮起湖老老街」。<br />☕ <em>咖啡迷替代加選：</em>改預約特富野部落<strong>「飛鼠咖啡 Peisu Coffee」</strong>（全預約制，距石棹約 25–30 分）。</p>
             </div>
             <div class="stop-action">
-              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E5%A5%AE%E8%B5%B7%E6%B9%96%E8%80%81%E8%A1%97" target="_blank" rel="noopener">老街</a>
+              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E5%A5%AE%E8%B5%B7%E6%B9%96%E7%AC%AC%E4%B8%80%E5%81%9C%E8%BB%8A%E5%A0%B4" target="_blank" rel="noopener">第一停車場</a>
               <a class="map-btn" style="background:#0f766e;" href="https://www.google.com/maps/search/?api=1&query=%E9%A3%9B%E9%BC%A0%E5%92%96%E5%95%A1+Peisu+Coffee" target="_blank" rel="noopener">飛鼠咖啡</a>
             </div>
           </div>
@@ -1834,14 +1938,15 @@
         </div>
 
         <div>
-          <div class="qa-q"><span class="qa-num">Q4</span>重要搶票與預約時間總整理？</div>
+          <div class="qa-q"><span class="qa-num">Q4</span>最新搶票時間＆購票規則總整理？</div>
           <div class="qa-a">
-            • <strong>現在就可約</strong>：自駕租車、HANA 廚房（提前 2 個月）、栩悅號套票。<br />
-            • <strong>12/23 (三)</strong>：1/22 眠月線入園許可證抽籤（需提前於林業署登記）。<br />
-            • <strong>12/24 (四) 00:00</strong>：高鐵 1/21 去程開搶。<br />
-            • <strong>12/25 (五) 00:00</strong>：高鐵 1/23 回程開搶。<br />
-            • <strong>1/8 (五) 06:00</strong>：阿里山林鐵 1/23 本線（奮起湖↔十字路）開搶。<br />
-            • <strong>提前 2～4 週</strong>：游芭絲、夢蝶晚餐、佐一茶屋、英迪格 ton'u 粟餐廳、林園製茶古厝茶席。
+            • <strong>現在就可處理</strong>：自駕租車、HANA 廚房（前 2 個月開放）、栩悅號套票、林業署登記 1/22 眠月線。<br />
+            • <strong>12/23 (三)</strong>：1/22 眠月線入園抽籤；特富野飛鼠咖啡開放預約。<br />
+            • <strong>12/24 (四) 00:00</strong>：高鐵 1/21 (四) 去程開搶。<br />
+            • <strong>12/25 (五) 00:00</strong>：高鐵 1/23 (六) 回程開搶。<br />
+            • <strong>12 月下旬（前 2～4 週）</strong>：游芭絲、夢蝶晚餐、佐一茶屋、英迪格 ton'u 粟餐廳、林園製茶古厝茶席。<br />
+            • <strong>1/8 (五) 06:00</strong>：林鐵本線 1/23 (六) <strong>奮起湖 ↔ 十字路去回程</strong>（11:30 去 / 13:21 回）開搶！須備妥身分證字號與信用卡，約 10 分鐘內完成線上付款。<br />
+            • <strong>免搶票</strong>：森林遊樂區只單買<strong>純入園電子全票</strong>；園區內<strong>沼平線／神木線小火車當天現場買即可</strong>。
           </div>
         </div>
 
@@ -1853,9 +1958,9 @@
         </div>
 
         <div>
-          <div class="qa-q"><span class="qa-num">Q6</span>週六去奮起湖好停車嗎？</div>
+          <div class="qa-q"><span class="qa-num">Q6</span>週六開車去奮起湖好開、好停車嗎？</div>
           <div class="qa-a">
-            1/23 是週六，中午過後奮起湖車位會非常緊繃。建議照規劃於 <strong>11:30～12:00 前抵達</strong>較容易停到車站周邊或第一／第二停車場；下午 15:00～15:30 啟程下山，預留 30 分鐘車潮緩衝最保險。
+            英迪格到奮起湖車程僅約 20～25 分鐘、路況算好開。重點是<strong>導航直接設「奮起湖第一停車場」</strong>（別導老街入口，避免最後一段窄路與行人會車）；若有搭 11:30 林鐵小火車建議 <strong>10:15～10:30</strong> 從英迪格出發，純逛老街也建議 11:30 前抵達最好停！
           </div>
         </div>
 
@@ -1872,7 +1977,7 @@
     </section>
 
     <footer class="footer">
-      阿里山 3 天 2 夜慢旅手帳｜最終完整版 v3.0<br />
+      阿里山 3 天 2 夜慢旅手帳｜最終完整版 v3.1<br />
       點右上角「✏️ 更新行程」可隨時修改內容、新增景點並匯出最新 index.html ✨
     </footer>
   </main>
@@ -1937,7 +2042,7 @@
 
   <script>
     (function () {
-      var STORAGE_KEY = "alishan_2027_final_v3";
+      var STORAGE_KEY = "alishan_2027_final_v3_1";
       var STATUS_CYCLE = [
         { key: "unbooked", label: "未訂" },
         { key: "booked", label: "已訂 ✓" },
@@ -1977,7 +2082,7 @@
       function normalizeState(raw) {
         var base = raw || {};
         return {
-          version: "v3.0",
+          version: "v3.1",
           prep: base.prep || {},
           statuses: base.statuses || {},
           edits: base.edits || {},
@@ -1995,7 +2100,7 @@
           if (!saved) return embedded;
           var parsed = normalizeState(JSON.parse(saved));
           return {
-            version: "v3.0",
+            version: "v3.1",
             prep: Object.assign({}, embedded.prep, parsed.prep),
             statuses: Object.assign({}, embedded.statuses, parsed.statuses),
             edits: Object.assign({}, embedded.edits, parsed.edits),
@@ -2202,9 +2307,8 @@
         showToast("已新增「" + item.name + "」");
       });
 
-      // 7. Export Updated Standalone index.html (ready to re-upload to GitHub Pages!)
+      // 7. Export Updated Standalone index.html
       document.getElementById("export-html-btn").addEventListener("click", function () {
-        // Capture any active editable focus first
         editables.forEach(function (el) {
           var key = el.getAttribute("data-editable");
           state.edits[key] = el.innerHTML;
