@@ -1,1168 +1,1645 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" class="scroll-smooth">
+<html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>阿里山 3 天 2 夜慢旅手帳｜台 18 線自駕防呆導航修正版</title>
-  <!-- 載入 Google Fonts：Noto Sans TC -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>阿里山 3 天 2 夜慢旅手帳｜台 18 線自駕防呆導航版</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <!-- 載入 Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Noto Sans TC"', '"PingFang TC"', '"Microsoft JhengHei"', 'ui-rounded', 'sans-serif'],
-          },
-          colors: {
-            mintBg: '#EBF7F0',
-            mintDark: '#359B73',
-            mintBorder: '#3FA67E',
-            qaBg: '#FFF8E1',
-            qaBrown: '#6B4433',
-          }
-        }
-      }
-    };
-  </script>
   <style>
-    /* 手帳視覺細節：柔和淡薄荷綠波點底紋、紙膠帶條紋、螢光筆底線、波浪分隔 */
-    body {
-      background-color: #EBF7F0;
-      background-image: radial-gradient(#CBE6D8 1.3px, transparent 1.3px);
-      background-size: 20px 20px;
-      color: #2D3748;
+    :root {
+      --mint-bg: #e5f5ec;
+      --mint-deep: #2b8a64;
+      --mint-mid: #47ad83;
+      --mint-soft: #eef9f3;
+      --cream: #fffdf8;
+      --yellow-soft: #fff8dc;
+      --yellow-tag: #ffd84d;
+      --yellow-border: #f0c94d;
+      --orange-soft: #fff2e6;
+      --orange-deep: #d96b27;
+      --blue-soft: #edf5ff;
+      --blue-deep: #2563eb;
+      --brown: #4a3525;
+      --text: #2f3b35;
+      --muted: #66776e;
+      --border: #d9ebe0;
+      --shadow: 0 6px 20px rgba(34, 84, 61, 0.08);
+      --radius-card: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* 頂部手繪紙膠帶裝飾條 */
-    .washi-tape {
-      height: 10px;
-      background: repeating-linear-gradient(
-        90deg,
-        #5BB99A 0px,
-        #5BB99A 24px,
-        #FDE047 24px,
-        #FDE047 48px
-      );
-      opacity: 0.88;
+    html {
+      scroll-behavior: smooth;
     }
 
-    /* 亮黃色螢光筆底線效果 */
-    .highlighter-title {
-      position: relative;
-      display: inline-block;
-      z-index: 1;
-    }
-    .highlighter-title::after {
-      content: '';
-      position: absolute;
-      left: -4px;
-      right: -4px;
-      bottom: 2px;
-      height: 13px;
-      background-color: #FDE047;
-      border-radius: 6px;
-      z-index: -1;
-      transform: rotate(-1deg);
-    }
-
-    /* 封面底部細緻波浪線 */
-    .wave-divider {
-      height: 12px;
-      background-image: radial-gradient(circle at 10px -4px, transparent 10px, #FFFFFF 11px);
-      background-size: 20px 12px;
-    }
-
-    /* DAY 微斜亮黃色標籤 */
-    .day-badge {
-      background-color: #FDE047;
-      color: #8C3B1F;
-      border: 2.5px solid #B45309;
-      box-shadow: 3px 3px 0px #B45309;
-      transform: rotate(-3deg);
-    }
-
-    /* 重要 QA 米黃波點底紋 */
-    .qa-polka-card {
-      background-color: #FFF8E1;
-      background-image: radial-gradient(#F3DF9A 2.4px, transparent 2.4px);
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background-color: var(--mint-bg);
+      background-image: radial-gradient(rgba(43, 138, 100, 0.12) 1.5px, transparent 1.5px);
       background-size: 18px 18px;
+      line-height: 1.6;
     }
 
-    /* 隱藏橫向導覽列捲軸但保留滑動功能 */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 14px 14px 88px;
     }
-    .no-scrollbar {
-      -ms-overflow-style: none;
+
+    /* Sticky Top Nav */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(255, 253, 248, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1.5px solid var(--border);
+      padding: 10px 12px;
+      box-shadow: 0 3px 12px rgba(34, 84, 61, 0.06);
+    }
+
+    .sticky-nav-inner {
+      max-width: 520px;
+      margin: 0 auto;
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
       scrollbar-width: none;
     }
 
-    /* 方案切換淡入動畫 */
-    @keyframes fadeSlide {
-      from {
-        opacity: 0;
-        transform: translateY(5px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-    .animate-fade-slide {
-      animation: fadeSlide 0.24s ease-out;
+    .sticky-nav-inner::-webkit-scrollbar {
+      display: none;
     }
 
-    /* 行前準備勾選完成樣式 */
-    .prep-card.is-checked {
-      background-color: #F4FBF7;
-      border-color: #A7D7C5;
+    .nav-pill {
+      flex: 0 0 auto;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid transparent;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+      white-space: nowrap;
     }
-    .prep-card.is-checked .prep-title {
+
+    .nav-pill:active {
+      transform: scale(0.96);
+    }
+
+    .pill-prep { background: #e6f7ee; color: #1e704f; border-color: #b7e4cc; }
+    .pill-nav  { background: #e8f1ff; color: #1d4ed8; border-color: #bfd6ff; }
+    .pill-d1   { background: #fff4cc; color: #8c5a00; border-color: #f7de83; }
+    .pill-d2   { background: #e5f3ff; color: #0e5a8a; border-color: #b5ddfc; }
+    .pill-d3   { background: #ffe8ef; color: #a62b56; border-color: #f9bfd2; }
+    .pill-qa   { background: #f6eedc; color: #5c4028; border-color: #e4cfa5; }
+
+    /* Hero Card */
+    .card {
+      background: var(--cream);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow);
+      padding: 20px 18px;
+      margin-bottom: 18px;
+      border: 1.5px solid #e6f1ea;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .washi-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 10px;
+      background: repeating-linear-gradient(
+        90deg,
+        #5cc497 0px,
+        #5cc497 26px,
+        #ffe066 26px,
+        #ffe066 52px,
+        #a3e4c6 52px,
+        #a3e4c6 78px
+      );
+    }
+
+    .hero-grid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .hero-kicker {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 1.6px;
+      color: var(--mint-deep);
+      margin-bottom: 4px;
+    }
+
+    .hero-title {
+      font-size: 31px;
+      font-weight: 900;
+      color: var(--brown);
+      line-height: 1.15;
+      margin: 0 0 6px;
+      display: inline-block;
+      background: linear-gradient(transparent 62%, #ffe680 62%);
+      padding: 0 4px;
+    }
+
+    .hero-sub {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #4b5d54;
+      margin: 4px 0 10px;
+    }
+
+    .stay-pill {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 6px;
+      background: #f4faf6;
+      border: 1px solid #d4eadc;
+      border-radius: 12px;
+      padding: 8px 11px;
+      font-size: 12.5px;
+      color: #365044;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    .hero-art {
+      flex: 0 0 116px;
+      width: 116px;
+      height: 116px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1.5px dashed #d8eadf;
+    }
+
+    .mini-chip {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f0f8f3;
+      color: #296b4e;
+    }
+
+    /* Section Title */
+    .sec-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .sec-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 900;
+      color: var(--brown);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .progress-badge {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--mint-deep);
+      background: #e3f6eb;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #b8e3cb;
+      white-space: nowrap;
+    }
+
+    /* Prep Checklist Dashed Cards */
+    .prep-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .prep-item {
+      border: 2px dashed #6cc49a;
+      border-radius: 16px;
+      padding: 13px 14px;
+      background: #ffffff;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .prep-item.done {
+      background: #f2fbf6;
+      border-color: #9ed7bc;
+    }
+
+    .prep-item.done .prep-name {
       text-decoration: line-through;
-      color: #6B7280;
+      color: #7c9487;
+    }
+
+    .prep-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .prep-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--brown);
+      cursor: pointer;
+    }
+
+    .prep-check {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--mint-deep);
+      cursor: pointer;
+      flex: 0 0 auto;
+      margin-top: 1px;
+    }
+
+    .prep-desc {
+      font-size: 13px;
+      color: #4f5f57;
+      margin: 0 0 10px;
+      line-height: 1.55;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      color: #ffffff;
+      background: var(--mint-deep);
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .pill-btn:active {
+      transform: scale(0.96);
+    }
+
+    .pill-btn.blue {
+      background: #2563eb;
+    }
+
+    .pill-btn.orange {
+      background: #d96b27;
+    }
+
+    .pill-btn.teal {
+      background: #0f766e;
+    }
+
+    .pill-btn.outline {
+      background: #ffffff;
+      color: var(--mint-deep);
+      border: 1.5px solid var(--mint-deep);
+    }
+
+    /* Nav Guide Card */
+    .nav-check-box {
+      background: #fffbeb;
+      border: 1.5px solid #f5d16d;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: #5b4316;
+    }
+
+    .nav-check-box strong {
+      color: #92400e;
+    }
+
+    .nav-check-box ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+
+    .nav-check-box li {
+      margin-bottom: 4px;
+    }
+
+    .route-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .route-card {
+      background: #ffffff;
+      border: 1.5px solid #d7e5fb;
+      border-left: 5px solid #2563eb;
+      border-radius: 14px;
+      padding: 12px 13px;
+    }
+
+    .route-card.warn {
+      border-color: #fbd4b4;
+      border-left-color: #d96b27;
+      background: #fffaf5;
+    }
+
+    .route-card.new-card {
+      border-color: #b7e4cc;
+      border-left-color: #2b8a64;
+      background: #f7fdf9;
+    }
+
+    .route-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+      flex-wrap: wrap;
+    }
+
+    .route-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--brown);
+    }
+
+    .tag-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .tag-new { background: #dcfce7; color: #166534; }
+    .tag-warn { background: #ffedd5; color: #9a3412; }
+    .tag-blue { background: #dbeafe; color: #1e40af; }
+
+    .route-path {
+      font-size: 12.5px;
+      color: #4d5d55;
+      margin: 0 0 9px;
+      line-height: 1.5;
+    }
+
+    /* Day Banners */
+    .day-banner {
+      border-radius: 18px;
+      padding: 14px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      color: #ffffff;
+    }
+
+    .day-banner.d1 { background: linear-gradient(135deg, #3da579, #2b8a64); }
+    .day-banner.d2 { background: linear-gradient(135deg, #3b82c4, #2563a6); }
+    .day-banner.d3 { background: linear-gradient(135deg, #d66886, #b84a69); }
+
+    .day-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .day-badge {
+      background: var(--yellow-tag);
+      color: var(--brown);
+      border-radius: 13px;
+      width: 56px;
+      min-height: 54px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      line-height: 1.05;
+      box-shadow: 0 3px 0 rgba(74, 53, 37, 0.25);
+      flex: 0 0 56px;
+    }
+
+    .day-badge span:first-child { font-size: 11px; letter-spacing: 1px; }
+    .day-badge span:last-child { font-size: 22px; }
+
+    .day-heading {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 900;
+      line-height: 1.3;
+    }
+
+    .day-date {
+      font-size: 12px;
+      opacity: 0.92;
+      margin-top: 3px;
+      font-weight: 600;
+    }
+
+    .day-icon {
+      font-size: 28px;
+      flex: 0 0 auto;
+    }
+
+    /* Inline Tips & Alerts */
+    .tip-strip {
+      background: #fff9e6;
+      border: 1.5px solid #f2d57e;
+      border-radius: 13px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      font-size: 12.8px;
+      color: #5c4616;
+    }
+
+    .tip-strip.danger {
+      background: #fff1e6;
+      border-color: #f3a46b;
+      color: #7c2d12;
+    }
+
+    .tip-strip.blue-dashed {
+      background: #f0f7ff;
+      border: 2px dashed #60a5fa;
+      color: #1e3a8a;
+      margin: 8px 0;
+    }
+
+    .tip-strip.green-dashed {
+      background: #f1fbf6;
+      border: 2px dashed #52b788;
+      color: #1b4332;
+      margin: 8px 0;
+    }
+
+    .tip-strip-title {
+      font-weight: 800;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Plan Tabs */
+    .plan-tabs {
+      display: flex;
+      gap: 6px;
+      background: #eff5f1;
+      padding: 5px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+    }
+
+    .plan-tab {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 8px 6px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #54695f;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      line-height: 1.3;
+    }
+
+    .plan-tab.active {
+      background: #ffffff;
+      color: var(--mint-deep);
+      box-shadow: 0 2px 8px rgba(34, 84, 61, 0.12);
+    }
+
+    .plan-pane {
+      display: none;
+    }
+
+    .plan-pane.active {
+      display: block;
+    }
+
+    /* Timeline Items */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stop-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 8px 2px;
+    }
+
+    .cat-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 34px;
+      margin-top: 2px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    .cat-eat  { background: #f59e0b; }
+    .cat-play { background: #dc2626; }
+    .cat-stay { background: #2563eb; }
+    .cat-car  { background: #475569; }
+    .cat-nav  { background: #0d9488; }
+    .cat-walk { background: #16a34a; }
+    .cat-train{ background: #9333ea; }
+
+    .stop-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .stop-time {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #506158;
+      background: #eef4f0;
+      padding: 1px 8px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+    }
+
+    .stop-name {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--brown);
+      line-height: 1.35;
+      margin: 0 0 3px;
+    }
+
+    .stop-desc {
+      font-size: 13px;
+      color: #55665e;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .stop-action {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: 4px;
+    }
+
+    .map-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 11px;
+      border-radius: 999px;
+      color: #ffffff;
+      background: #2b7de9;
+      box-shadow: 0 2px 6px rgba(43, 125, 233, 0.25);
+      white-space: nowrap;
+    }
+
+    .map-btn:active {
+      transform: scale(0.95);
+    }
+
+    .arrow-divider {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 2px 0 2px 11px;
+    }
+
+    .arrow-icon {
+      color: #d97706;
+      font-size: 15px;
+      font-weight: 900;
+      width: 14px;
+      text-align: center;
+    }
+
+    .transit-pill {
+      font-size: 11.8px;
+      font-weight: 700;
+      color: #8a4b08;
+      background: #ffefd6;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    /* Legend */
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 12px;
+      color: #4f6057;
+      font-weight: 700;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .legend-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      color: #fff;
+      font-size: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+    }
+
+    /* QA Section (Polka-dot Cream Card) */
+    .qa-card {
+      background-color: #fff6d1;
+      background-image: radial-gradient(rgba(232, 186, 68, 0.26) 2.5px, transparent 2.5px);
+      background-size: 18px 18px;
+      border: 2px solid #f5dc8b;
+    }
+
+    .qa-head {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .qa-head h2 {
+      margin: 0 0 4px;
+      font-size: 21px;
+      font-weight: 900;
+      color: var(--brown);
+    }
+
+    .qa-head p {
+      margin: 0;
+      font-size: 13px;
+      color: #7c6230;
+      font-weight: 700;
+    }
+
+    .qa-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .qa-q {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #61412a;
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 6px 14px 6px 6px;
+      border-radius: 999px;
+      margin-bottom: 7px;
+      box-shadow: 0 3px 8px rgba(97, 65, 42, 0.16);
+    }
+
+    .qa-num {
+      background: #f59e0b;
+      color: #ffffff;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 900;
+      flex: 0 0 26px;
+    }
+
+    .qa-a {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 13.2px;
+      color: #3f4a44;
+      line-height: 1.65;
+      box-shadow: 0 3px 10px rgba(124, 98, 48, 0.08);
+    }
+
+    /* Footer & Back to Top */
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: #6a7d72;
+      padding: 6px 0 20px;
+    }
+
+    .to-top {
+      position: fixed;
+      right: 16px;
+      bottom: 20px;
+      z-index: 95;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: none;
+      background: var(--mint-deep);
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 900;
+      box-shadow: 0 6px 16px rgba(43, 138, 100, 0.35);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .to-top.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .to-top:active {
+      transform: scale(0.92);
+    }
+
+    [id] {
+      scroll-margin-top: 62px;
     }
   </style>
 </head>
-<body class="font-sans antialiased min-h-screen pb-20">
+<body>
 
-  <!-- ==================== Sticky 吸頂快捷跳轉膠囊列 ==================== -->
-  <nav
-    aria-label="行程快捷導覽"
-    class="sticky top-0 z-40 w-full bg-[#EBF7F0]/92 backdrop-blur-md border-b border-[#CBE6D8]/80 shadow-xs"
-  >
-    <div class="w-full max-w-[520px] mx-auto px-3 py-2.5">
-      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
-        <a href="#prep" class="flex-shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-white text-[#2B7A5B] border border-[#B8E0CC] shadow-2xs hover:bg-[#359B73] hover:text-white transition">
-          ✅ 行前準備
-        </a>
-        <a href="#nav-card" class="flex-shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-[#FFEDD5] text-[#C2410C] border border-[#FDBA74] hover:bg-[#EA580C] hover:text-white transition">
-          🧭 台18導航
-        </a>
-        <a href="#day1" class="flex-shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-[#FEF3C7] text-[#92400E] border border-[#FDE68A] hover:bg-[#F59E0B] hover:text-white transition">
-          Day 1
-        </a>
-        <a href="#day2" class="flex-shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-[#E0F2FE] text-[#075985] border border-[#BAE6FD] hover:bg-[#0284C7] hover:text-white transition">
-          Day 2
-        </a>
-        <a href="#day3" class="flex-shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-[#FCE7F3] text-[#9D174D] border border-[#FBCFE8] hover:bg-[#DB2777] hover:text-white transition">
-          Day 3
-        </a>
-        <a href="#qa" class="flex-shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-[#FFF8E1] text-[#6B4433] border border-[#F3D88B] hover:bg-[#6B4433] hover:text-white transition">
-          💬 重要QA
-        </a>
-      </div>
+  <!-- Sticky Quick Navigation -->
+  <nav class="sticky-nav" aria-label="快速跳轉導覽列">
+    <div class="sticky-nav-inner">
+      <a class="nav-pill pill-prep" href="#prep">✅ 行前準備</a>
+      <a class="nav-pill pill-nav" href="#nav-guide">🧭 台18導航</a>
+      <a class="nav-pill pill-d1" href="#day1">Day 1</a>
+      <a class="nav-pill pill-d2" href="#day2">Day 2</a>
+      <a class="nav-pill pill-d3" href="#day3">Day 3</a>
+      <a class="nav-pill pill-qa" href="#qa">💬 重要 QA</a>
     </div>
   </nav>
 
-  <!-- 主容器：手機優先單欄排版 max-w-[520px] 置中 -->
-  <main class="w-full max-w-[520px] mx-auto px-3 sm:px-4 pt-3.5 space-y-5">
+  <main class="container">
 
-    <!-- ==================== 區塊 1：頂部封面卡片 ==================== -->
-    <header id="top" class="bg-white rounded-[24px] shadow-sm overflow-hidden border border-[#D4EADF]">
-      <div class="washi-tape"></div>
-
-      <div class="bg-[#F6FBF8] px-5 pt-5 pb-4">
-        <div class="flex items-center justify-between gap-3">
-          <!-- 左側標題資訊 -->
-          <div class="flex-1 min-w-0">
-            <p class="text-[11px] font-bold tracking-[0.16em] text-[#359B73] uppercase mb-1">
-              ALISHAN SLOW TRIP
-            </p>
-            <h1 class="text-[28px] sm:text-[31px] font-black text-[#4A2E1B] tracking-tight leading-tight mb-1.5">
-              <span class="highlighter-title">阿里山 3 天 2 夜</span>
-              <span class="block text-[20px] sm:text-[22px] mt-0.5 text-[#5C3A21]">行程表</span>
-            </h1>
-            <p class="text-[13px] font-bold text-[#2F6F55] leading-snug">
-              2027/1/21（四）－ 1/23（六）
-            </p>
-            <div class="mt-2.5 inline-flex items-start gap-1.5 bg-white/95 border border-[#CBE6D8] rounded-xl px-2.5 py-1.5 text-[11.5px] font-medium text-[#375A4B] shadow-2xs">
-              <span class="mt-0.5">🏡</span>
-              <span>夢蝶民宿 ＋ 阿里山英迪格酒店<br/><span class="text-[#359B73] font-bold">（巃頭隔壁、車程 1 分鐘）</span></span>
-            </div>
-          </div>
-
-          <!-- 右側手繪風格 SVG 插畫（小火車、神木、雲海日出） -->
-          <div class="w-[116px] h-[116px] flex-shrink-0">
-            <svg viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full drop-shadow-xs" aria-label="阿里山紅色小火車、神木與雲海日出插畫">
-              <!-- 背景暖黃圓形光暈 -->
-              <circle cx="70" cy="70" r="61" fill="#FFF8E1" stroke="#E5D59B" stroke-width="1.6" stroke-dasharray="4 3"/>
-              <!-- 日出太陽 -->
-              <circle cx="96" cy="39" r="14" fill="#FBBF24" stroke="#B45309" stroke-width="2"/>
-              <path d="M96 18V22M114 39H118M109 26L112 23M83 26L80 23" stroke="#D97706" stroke-width="2" stroke-linecap="round"/>
-              <!-- 遠山 -->
-              <path d="M20 92 Q48 56 76 82 Q98 62 122 90 L122 108 L20 108 Z" fill="#A7D7C5"/>
-              <!-- 左側阿里山神木 -->
-              <rect x="32" y="72" width="7" height="24" rx="2" fill="#8C5A3C" stroke="#5C3A21" stroke-width="1.5"/>
-              <path d="M35.5 33 L19 58 H28 L17 76 H54 L43 58 H52 Z" fill="#2F855A" stroke="#1E563B" stroke-width="1.8" stroke-linejoin="round"/>
-              <!-- 右側小松樹 -->
-              <rect x="106" y="79" width="5" height="14" rx="1.5" fill="#8C5A3C"/>
-              <path d="M108.5 55 L97 72 H103 L95 82 H122 L114 72 H120 Z" fill="#3FA67E" stroke="#1E563B" stroke-width="1.5" stroke-linejoin="round"/>
-              <!-- 雲海波浪 -->
-              <path d="M16 96 Q31 87 46 96 Q61 87 76 96 Q91 87 106 96 Q116 90 124 96 L124 114 Q70 126 16 114 Z" fill="#FFFFFF" stroke="#B9DFCD" stroke-width="1.5"/>
-              <!-- 紅色阿里山小火車 -->
-              <g transform="translate(46, 72)">
-                <circle cx="48" cy="-8" r="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
-                <circle cx="56" cy="-14" r="5.5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
-                <rect x="42" y="2" width="6" height="8" rx="1.5" fill="#374151"/>
-                <rect x="2" y="8" width="48" height="18" rx="4" fill="#E05A47" stroke="#7F1D1D" stroke-width="1.8"/>
-                <rect x="3" y="19" width="46" height="3.5" fill="#FDE047"/>
-                <rect x="7" y="11" width="9" height="6" rx="1.5" fill="#E0F2FE" stroke="#7F1D1D" stroke-width="1.2"/>
-                <rect x="20" y="11" width="9" height="6" rx="1.5" fill="#E0F2FE" stroke="#7F1D1D" stroke-width="1.2"/>
-                <rect x="33" y="11" width="11" height="6" rx="1.5" fill="#E0F2FE" stroke="#7F1D1D" stroke-width="1.2"/>
-                <circle cx="12" cy="27" r="4" fill="#374151" stroke="#111827" stroke-width="1.5"/>
-                <circle cx="26" cy="27" r="4" fill="#374151" stroke="#111827" stroke-width="1.5"/>
-                <circle cx="40" cy="27" r="4" fill="#374151" stroke="#111827" stroke-width="1.5"/>
-              </g>
-              <!-- 鐵軌線 -->
-              <path d="M36 103 H106" stroke="#8C5A3C" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 4"/>
-            </svg>
-          </div>
-        </div>
-      </div>
-
-      <div class="bg-[#F6FBF8]">
-        <div class="wave-divider"></div>
-      </div>
-
-      <!-- 封面底部：防呆修正版標籤與分類圖例 -->
-      <div class="px-5 pb-4 pt-1 bg-white">
-        <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-bold text-[#4A5568]">
-          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FFF7ED] text-[#C2410C] border border-[#FED7AA]">
-            🧭 台 18 線防呆導航修正版
-          </span>
-          <span class="inline-flex items-center gap-1"><span class="w-4 h-4 rounded-full bg-[#4B5563] text-white text-[10px] inline-flex items-center justify-center">車</span>交通</span>
-          <span class="inline-flex items-center gap-1"><span class="w-4 h-4 rounded-full bg-[#F59E0B] text-white text-[10px] inline-flex items-center justify-center">導</span>防呆中繼</span>
-          <span class="inline-flex items-center gap-1"><span class="w-4 h-4 rounded-full bg-[#F97316] text-white text-[10px] inline-flex items-center justify-center">吃</span>美食</span>
-          <span class="inline-flex items-center gap-1"><span class="w-4 h-4 rounded-full bg-[#EF4444] text-white text-[10px] inline-flex items-center justify-center">玩</span>景點</span>
-          <span class="inline-flex items-center gap-1"><span class="w-4 h-4 rounded-full bg-[#14B8A6] text-white text-[10px] inline-flex items-center justify-center">逛</span>逛街</span>
-          <span class="inline-flex items-center gap-1"><span class="w-4 h-4 rounded-full bg-[#3B82F6] text-white text-[10px] inline-flex items-center justify-center">住</span>住宿</span>
-        </div>
-      </div>
-    </header>
-
-    <!-- ==================== 區塊 2：✅ 行前準備一覽表 ==================== -->
-    <section id="prep" class="bg-white rounded-[24px] shadow-sm border border-[#D4EADF] p-5 scroll-mt-16">
-      <div class="flex items-center justify-between mb-4">
-        <h2 class="text-lg font-black text-[#4A2E1B] flex items-center gap-2">
-          <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-[#EBF7F0] text-base">✅</span>
-          <span>行前準備一覽表</span>
-        </h2>
-        <span id="prep-progress" class="text-xs font-bold px-2.5 py-1 rounded-full bg-[#EBF7F0] text-[#2F7D5E] border border-[#CBE6D8]">
-          已完成 0 / 5
-        </span>
-      </div>
-
-      <div id="prep-list" class="space-y-3">
-        <!-- 由 JS 渲染 5 張綠色虛線小卡並綁定 localStorage -->
-      </div>
-    </section>
-
-    <!-- ==================== 區塊 3：🧭 台 18 線自駕防呆導航速查卡 ==================== -->
-    <section id="nav-card" class="bg-white rounded-[24px] shadow-sm border-2 border-[#FDBA74] overflow-hidden scroll-mt-16">
-      <div class="bg-gradient-to-r from-[#EA580C] to-[#F59E0B] px-5 py-3.5 flex items-center justify-between">
+    <!-- Hero Cover Card -->
+    <section class="card" id="top">
+      <div class="washi-bar"></div>
+      <div class="hero-grid">
         <div>
-          <p class="text-[10.5px] font-bold tracking-wider text-orange-100 uppercase">CO-PILOT QUICK NAV</p>
-          <h2 class="text-base sm:text-[17px] font-black text-white flex items-center gap-1.5">
-            <span>🧭</span>
-            <span>台 18 線自駕防呆導航速查卡</span>
-          </h2>
+          <div class="hero-kicker">ALISHAN, TAIWAN</div>
+          <h1 class="hero-title">阿里山</h1>
+          <div class="hero-sub">3 天 2 夜慢旅手帳｜2027/1/21 (四) – 1/23 (六)</div>
+          <div class="stay-pill">
+            <span>🏡</span>
+            <span>住宿：夢蝶民宿 ＋ 阿里山英迪格酒店<br /><small style="color:#5c7467;">台 18 線 57.6K 巃頭・兩間就在隔壁（車程 1 分鐘）</small></span>
+          </div>
         </div>
-        <span class="text-xs font-bold bg-white/20 text-white px-2.5 py-1 rounded-full">副駕專用</span>
+        <!-- Cute Hand-drawn SVG Illustration -->
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 140 140" width="116" height="116" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="70" cy="70" r="64" fill="#edf9f2" stroke="#b9e5ce" stroke-width="2.5" stroke-dasharray="5 4" />
+            <!-- Sun -->
+            <circle cx="99" cy="37" r="14" fill="#ffd447" stroke="#c88a12" stroke-width="2.5" />
+            <g stroke="#e3a622" stroke-width="2.5" stroke-linecap="round">
+              <line x1="99" y1="15" x2="99" y2="19" />
+              <line x1="118" y1="37" x2="122" y2="37" />
+              <line x1="113" y1="23" x2="116" y2="20" />
+              <line x1="85" y1="23" x2="82" y2="20" />
+            </g>
+            <!-- Clouds -->
+            <path d="M22 97 Q24 85 38 86 Q48 76 62 84 Q75 76 88 85 Q104 82 114 94 Q120 104 108 108 L32 108 Q18 108 22 97 Z" fill="#ffffff" stroke="#cde7d9" stroke-width="2" />
+            <!-- Left Cypress Tree -->
+            <polygon points="34,42 18,74 50,74" fill="#2f855a" stroke="#1e563a" stroke-width="2" stroke-linejoin="round" />
+            <polygon points="34,58 15,90 53,90" fill="#3da579" stroke="#1e563a" stroke-width="2" stroke-linejoin="round" />
+            <rect x="30" y="90" width="8" height="12" rx="2" fill="#7c4f2b" />
+            <!-- Right Cypress Tree -->
+            <polygon points="109,52 96,78 122,78" fill="#2f855a" stroke="#1e563a" stroke-width="2" stroke-linejoin="round" />
+            <polygon points="109,65 93,92 125,92" fill="#3da579" stroke="#1e563a" stroke-width="2" stroke-linejoin="round" />
+            <rect x="105" y="92" width="8" height="10" rx="2" fill="#7c4f2b" />
+            <!-- Alishan Red Forest Train -->
+            <rect x="44" y="75" width="52" height="24" rx="5" fill="#d9483b" stroke="#5b241d" stroke-width="2.3" />
+            <rect x="41" y="72" width="58" height="5" rx="2.5" fill="#4a3525" />
+            <rect x="50" y="80" width="10" height="9" rx="2" fill="#fff8d6" stroke="#5b241d" stroke-width="1.6" />
+            <rect x="65" y="80" width="10" height="9" rx="2" fill="#fff8d6" stroke="#5b241d" stroke-width="1.6" />
+            <rect x="80" y="80" width="10" height="9" rx="2" fill="#fff8d6" stroke="#5b241d" stroke-width="1.6" />
+            <rect x="44" y="92" width="52" height="4" fill="#ffd84d" />
+            <circle cx="55" cy="101" r="4.2" fill="#3b3b3b" stroke="#ffffff" stroke-width="1.5" />
+            <circle cx="70" cy="101" r="4.2" fill="#3b3b3b" stroke="#ffffff" stroke-width="1.5" />
+            <circle cx="85" cy="101" r="4.2" fill="#3b3b3b" stroke="#ffffff" stroke-width="1.5" />
+            <line x1="34" y1="106" x2="106" y2="106" stroke="#7c5a3c" stroke-width="2.5" stroke-dasharray="8 4" stroke-linecap="round" />
+          </svg>
+        </div>
       </div>
 
-      <div class="p-4 space-y-3">
-        <p class="text-xs text-[#5A6577] leading-relaxed">
-          已鎖定台 18 線核心中繼點（Day 1 已修正為精準的<strong>「嘉義縣番路鄉龍美」</strong>，不再誤導台南），上車直接點選即可出發：
-        </p>
+      <div class="hero-badges">
+        <span class="mini-chip">🚗 台 18 線全段防呆導航</span>
+        <span class="mini-chip">🌄 免早起看日出＆雲海</span>
+        <span class="mini-chip">🚂 含眠月線／林鐵方案切換</span>
+      </div>
 
-        <!-- 三段多點預設路線按鈕（由 JS 渲染） -->
-        <div id="quick-nav-list" class="space-y-2.5"></div>
+      <div class="legend">
+        <span class="legend-item"><span class="legend-dot cat-car">車</span>交通</span>
+        <span class="legend-item"><span class="legend-dot cat-nav">導</span>中繼點</span>
+        <span class="legend-item"><span class="legend-dot cat-eat">吃</span>美食</span>
+        <span class="legend-item"><span class="legend-dot cat-play">玩</span>景點</span>
+        <span class="legend-item"><span class="legend-dot cat-train">鐵</span>鐵道</span>
+        <span class="legend-item"><span class="legend-dot cat-stay">住</span>住宿</span>
+      </div>
+    </section>
 
-        <!-- 出發前 3 秒防呆檢查 -->
-        <div class="mt-4 rounded-2xl bg-[#FFFBEB] border border-dashed border-[#F59E0B] p-3.5">
-          <h3 class="text-xs font-black text-[#92400E] flex items-center gap-1.5 mb-2">
-            <span>🔍</span>
-            <span>出發前 3 秒防呆檢查</span>
-          </h3>
-          <p class="text-[12px] text-[#78350F] leading-relaxed">
-            按下「開始導航」前先縮放看一眼藍色路線，確認標示為 <strong>「台 18 線（18）」</strong>；只要看到出現 <strong>「159 甲」</strong> 或 <strong>「嘉 130」</strong>，代表被導進窄路了，立刻改選另一條顯示 <strong>18</strong> 的替代路線即可。
+    <!-- Pre-trip Checklist -->
+    <section class="card" id="prep">
+      <div class="sec-header">
+        <h2 class="sec-title">✅ 行前準備一覽表</h2>
+        <span class="progress-badge" id="prep-progress">已完成 0 / 5</span>
+      </div>
+
+      <div class="prep-list">
+        <div class="prep-item" data-prep-id="prep-1">
+          <div class="prep-top">
+            <label class="prep-name" for="chk-1">1. 交通預訂（高鐵＋自駕租車）</label>
+            <input type="checkbox" class="prep-check" id="chk-1" />
+          </div>
+          <p class="prep-desc">
+            高鐵嘉義站往返（<strong>1/21 去程 12/24 00:00</strong>、<strong>1/23 回程 12/25 00:00</strong> 開搶）；接近農曆年前，高鐵站自駕租車或包車建議提前 1～2 個月預訂。
           </p>
+          <div class="btn-row">
+            <a class="pill-btn" href="https://irs.thsrc.com.tw/" target="_blank" rel="noopener">台灣高鐵訂票 ↗</a>
+            <a class="pill-btn outline" href="https://www.google.com/maps/search/?api=1&query=%E9%AB%98%E9%90%B5%E5%98%89%E7%BE%A9%E7%AB%99+%E7%A7%9F%E8%BB%8A" target="_blank" rel="noopener">嘉義高鐵租車搜尋 ↗</a>
+          </div>
+        </div>
+
+        <div class="prep-item" data-prep-id="prep-2">
+          <div class="prep-top">
+            <label class="prep-name" for="chk-2">2. 住宿確認＆晚餐備註（台 18 線 57.6K）</label>
+            <input type="checkbox" class="prep-check" id="chk-2" />
+          </div>
+          <p class="prep-desc">
+            Day 1「夢蝶民宿」確認是否已含／加訂有機野菜小火鍋晚餐；Day 2「阿里山英迪格酒店」記得帶<strong>泳衣</strong>，享受頂樓無邊際溫水戲水池與熱水池。
+          </p>
+          <div class="btn-row">
+            <a class="pill-btn" href="https://www.google.com/maps/search/?api=1&query=%E5%A4%A2%E8%9D%B6%E6%B0%91%E5%AE%BF+Siddhartha+Guesthouse" target="_blank" rel="noopener">夢蝶民宿地圖 ↗</a>
+            <a class="pill-btn outline" href="https://www.google.com/maps/search/?api=1&query=%E9%98%BF%E9%87%8C%E5%B1%B1%E8%8B%B1%E8%BF%AA%E6%A0%BC%E9%85%92%E5%BA%97" target="_blank" rel="noopener">英迪格酒店地圖 ↗</a>
+          </div>
+        </div>
+
+        <div class="prep-item" data-prep-id="prep-3">
+          <div class="prep-top">
+            <label class="prep-name" for="chk-3">3. 熱門餐廳訂位（提前 2～4 週）</label>
+            <input type="checkbox" class="prep-check" id="chk-3" />
+          </div>
+          <p class="prep-desc">
+            Day 1 午餐「<strong>游芭絲鄒宴餐廳</strong>」（週二、三公休，1/21 週四正常營業，建議備註景觀位）；Day 2 晚餐「<strong>英迪格 ton'u 粟餐廳</strong>」（主餐搭 Semi-Buffet，附近晚餐選擇少務必先訂）。
+          </p>
+          <div class="btn-row">
+            <a class="pill-btn" href="https://www.google.com/maps/search/?api=1&query=%E6%B8%B8%E8%8A%AD%E7%B5%B2%E9%84%92%E5%AE%B4%E9%A4%90%E5%BB%B3" target="_blank" rel="noopener">游芭絲餐廳資訊 ↗</a>
+            <a class="pill-btn outline" href="https://www.google.com/maps/search/?api=1&query=ton%27u+%E7%B2%9F%E9%A4%90%E5%BB%B3+%E9%98%BF%E9%87%8C%E5%B1%B1%E8%8B%B1%E8%BF%AA%E6%A0%BC" target="_blank" rel="noopener">ton'u 粟餐廳 ↗</a>
+          </div>
+        </div>
+
+        <div class="prep-item" data-prep-id="prep-4">
+          <div class="prep-top">
+            <label class="prep-name" for="chk-4">4. 眠月線許可證／觀光列車（依 Day 2 方案）</label>
+            <input type="checkbox" class="prep-check" id="chk-4" />
+          </div>
+          <p class="prep-desc">
+            走眠月線每日限額 350 人，<strong>1/22 入園將於 12/23 (三) 抽籤</strong>，需提前上林業署登記；若想加搭「栩悅號（阿里山↔二萬平）」須提前 1～2 個月查詢套票（福森號週日一發車，日期錯開）。
+          </p>
+          <div class="btn-row">
+            <a class="pill-btn" href="https://pa.forest.gov.tw/" target="_blank" rel="noopener">眠月線入園申請 ↗</a>
+            <a class="pill-btn outline" href="https://afrch.forest.gov.tw/" target="_blank" rel="noopener">阿里山林鐵官網 ↗</a>
+          </div>
+        </div>
+
+        <div class="prep-item" data-prep-id="prep-5">
+          <div class="prep-top">
+            <label class="prep-name" for="chk-5">5. 林鐵本線車票＆森林遊樂區電子票</label>
+            <input type="checkbox" class="prep-check" id="chk-5" />
+          </div>
+          <p class="prep-desc">
+            Day 3 若搭林鐵本線「奮起湖 ↔ 十字路」（11:30 去 / 13:50 回），於 <strong>1/8 (五) 06:00</strong> 準時搶票；森林遊樂區門票出發前買電子票掃 QR Code 入園更優惠快速。
+          </p>
+          <div class="btn-row">
+            <a class="pill-btn" href="https://afrts.forest.gov.tw/" target="_blank" rel="noopener">林鐵網路訂票 ↗</a>
+            <a class="pill-btn outline" href="https://forestpass.welcometw.com/" target="_blank" rel="noopener">森林好好玩電子票 ↗</a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 區塊 4：Day 1（1/21 週四） ==================== -->
-    <section id="day1" class="bg-white rounded-[24px] shadow-sm border border-[#D4EADF] overflow-hidden scroll-mt-16">
-      <div class="washi-tape"></div>
-      <div class="p-4">
-        <!-- 馬卡龍青綠色橫幅 -->
-        <div class="bg-gradient-to-r from-[#5BB99A] to-[#45A384] rounded-2xl px-4 py-3.5 flex items-center justify-between gap-3 shadow-sm mb-4">
-          <div class="flex items-center gap-3.5">
-            <div class="day-badge rounded-xl px-2.5 py-1.5 text-center leading-tight flex-shrink-0 min-w-[56px]">
-              <div class="text-[10px] font-black tracking-wider">DAY</div>
-              <div class="text-xl font-black -mt-0.5">1</div>
-            </div>
-            <div>
-              <div class="text-[11px] font-bold text-[#E6FAF2] tracking-wide">1/21（四）</div>
-              <h2 class="text-[15.5px] sm:text-[17px] font-black text-white leading-snug">
-                鄒族風味餐・隙頂雲海夕陽
-              </h2>
-            </div>
-          </div>
-          <div class="text-2xl flex-shrink-0" aria-hidden="true">🚗</div>
-        </div>
+    <!-- Highway 18 Foolproof Navigation Hub -->
+    <section class="card" id="nav-guide">
+      <div class="sec-header">
+        <h2 class="sec-title">🧭 台 18 線自駕防呆導航速查卡</h2>
+        <span class="tag-badge tag-blue">全趟 5 段一鍵出發</span>
+      </div>
 
-        <!-- Day 1 台 18 線防呆提示條 -->
-        <div class="rounded-2xl bg-[#FFFBEB] border border-[#FDE68A] p-3.5 mb-5">
-          <div class="flex items-start gap-2">
-            <span class="text-base leading-none mt-0.5">🧭</span>
-            <div class="flex-1 min-w-0">
-              <p class="text-xs font-black text-[#92400E]">台 18 線防呆導航（已修正嘉義龍美地標）</p>
-              <p class="text-[12px] text-[#78350F] leading-relaxed mt-1">
-                中繼點鎖定 <strong>觸口遊客中心 ➔ 嘉義縣番路鄉龍美</strong>，全程順走台 18 線（車程約 <strong>1 小時 15～25 分</strong>）。
-              </p>
-              <a
-                id="day1-route-btn"
-                href="#"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="mt-2.5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#D97706] text-white hover:bg-[#B45309] active:scale-95 transition shadow-xs"
-              >
-                <span>🗺️ 一鍵開啟 Day 1 台 18 線多點導航</span>
-              </a>
-            </div>
+      <div class="nav-check-box">
+        <strong>🚦 出發前 3 秒防呆檢查（副駕必看）：</strong>
+        <ul>
+          <li>點擊下方任一按鈕開啟 Google Maps，系統已自動帶入<strong>台 18 線防呆中繼點</strong>。</li>
+          <li>按下「開始導航」前看一眼藍色路線編號：確認是 <strong>台18線 (18)</strong>；若出現 <strong>159甲</strong> 或 <strong>嘉130</strong> 就代表被導進狹窄山路！</li>
+          <li>1 月下旬下午 2～3 點後隙頂～石棹易起濃霧，遇濃霧開<strong>大燈＋霧燈</strong>（勿開遠光燈），長下坡切 <strong>S / L 低速檔</strong>。</li>
+        </ul>
+      </div>
+
+      <div class="route-cards">
+        <!-- Route 1 -->
+        <div class="route-card">
+          <div class="route-head">
+            <span class="route-title">① Day 1 上午：高鐵站 ➔ 游芭絲</span>
+            <span class="tag-badge tag-blue">已修正嘉義龍美</span>
+          </div>
+          <p class="route-path">
+            高鐵嘉義站 ➔ 觸口遊客中心（台18 32K）➔ <strong>嘉義縣番路鄉龍美</strong>（台18 50K）➔ 游芭絲鄒宴餐廳（約 1 小時 20 分）
+          </p>
+          <div class="btn-row">
+            <a class="pill-btn blue" href="https://www.google.com/maps/dir/?api=1&origin=%E9%AB%98%E9%90%B5%E5%98%89%E7%BE%A9%E7%AB%99&destination=%E6%B8%B8%E8%8A%AD%E7%B5%B2%E9%84%92%E5%AE%B4%E9%A4%90%E5%BB%B3&waypoints=%E8%A7%B8%E5%8F%A3%E9%81%8A%E5%AE%A2%E4%B8%AD%E5%BF%83%7C%E5%98%89%E7%BE%A9%E7%B8%A3%E7%95%AA%E8%B7%AF%E9%84%89%E9%BE%8D%E7%BE%8E&travelmode=driving" target="_blank" rel="noopener">🧭 一鍵開啟 Day 1 上山導航 ↗</a>
           </div>
         </div>
 
-        <!-- Day 1 時間軸列表 -->
-        <div id="day1-timeline" class="px-1"></div>
+        <!-- Route 2 -->
+        <div class="route-card new-card">
+          <div class="route-head">
+            <span class="route-title">② Day 1 下午：游芭絲 ➔ 回夢蝶民宿</span>
+            <span class="tag-badge tag-new">防迷路必點</span>
+          </div>
+          <p class="route-path">
+            離開游芭絲務必<strong>原路開回「嘉義縣番路鄉龍美」</strong>接回台 18 線，避開山美小產業道路（總車程約 25～30 分）。
+          </p>
+          <div class="btn-row">
+            <a class="pill-btn" href="https://www.google.com/maps/dir/?api=1&origin=%E6%B8%B8%E8%8A%AD%E7%B5%B2%E9%84%92%E5%AE%B4%E9%A4%90%E5%BB%B3&destination=%E5%A4%A2%E8%9D%B6%E6%B0%91%E5%AE%BF+Siddhartha+Guesthouse&waypoints=%E5%98%89%E7%BE%A9%E7%B8%A3%E7%95%AA%E8%B7%AF%E9%84%89%E9%BE%8D%E7%BE%8E%7C%E4%BA%8C%E5%BB%B6%E5%B9%B3%E6%AD%A5%E9%81%93&travelmode=driving" target="_blank" rel="noopener">🌅 經二延平回夢蝶（推薦）↗</a>
+            <a class="pill-btn teal" href="https://www.google.com/maps/dir/?api=1&origin=%E6%B8%B8%E8%8A%AD%E7%B5%B2%E9%84%92%E5%AE%B4%E9%A4%90%E5%BB%B3&destination=%E5%A4%A2%E8%9D%B6%E6%B0%91%E5%AE%BF+Siddhartha+Guesthouse&waypoints=%E5%98%89%E7%BE%A9%E7%B8%A3%E7%95%AA%E8%B7%AF%E9%84%89%E9%BE%8D%E7%BE%8E&travelmode=driving" target="_blank" rel="noopener">🏡 直達夢蝶（不走步道）↗</a>
+          </div>
+        </div>
+
+        <!-- Route 3 -->
+        <div class="route-card">
+          <div class="route-head">
+            <span class="route-title">③ Day 2 上午：英迪格 ➔ 阿里山遊樂區</span>
+            <span class="tag-badge tag-blue">經石棹加油</span>
+          </div>
+          <p class="route-path">
+            阿里山英迪格酒店（台18 57.6K）➔ <strong>台灣中油石棹站</strong>（台18 63.5K）➔ 阿里山國家森林遊樂區（約 45～50 分）
+          </p>
+          <div class="btn-row">
+            <a class="pill-btn blue" href="https://www.google.com/maps/dir/?api=1&origin=%E9%98%BF%E9%87%8C%E5%B1%B1%E8%8B%B1%E8%BF%AA%E6%A0%BC%E9%85%92%E5%BA%97&destination=%E9%98%BF%E9%87%8C%E5%B1%B1%E5%9C%8B%E5%AE%B6%E6%A3%AE%E6%9E%97%E9%81%8A%E6%A8%82%E5%8D%80&waypoints=%E5%8F%B0%E7%81%A3%E4%B8%AD%E6%B2%B9%E7%9F%B3%E6%A3%B9%E7%AB%99&travelmode=driving" target="_blank" rel="noopener">🧭 一鍵開啟 Day 2 上園區導航 ↗</a>
+          </div>
+        </div>
+
+        <!-- Route 4 -->
+        <div class="route-card new-card">
+          <div class="route-head">
+            <span class="route-title">④ Day 2 下午：阿里山遊樂區 ➔ 英迪格</span>
+            <span class="tag-badge tag-new">NEW 回程安全版</span>
+          </div>
+          <p class="route-path">
+            阿里山國家森林遊樂區 ➔ <strong>台灣中油石棹站</strong> ➔ 阿里山英迪格酒店（約 45～50 分；長下坡切低速檔、起霧開霧燈）
+          </p>
+          <div class="btn-row">
+            <a class="pill-btn blue" href="https://www.google.com/maps/dir/?api=1&origin=%E9%98%BF%E9%87%8C%E5%B1%B1%E5%9C%8B%E5%AE%B6%E6%A3%AE%E6%9E%97%E9%81%8A%E6%A8%82%E5%8D%80&destination=%E9%98%BF%E9%87%8C%E5%B1%B1%E8%8B%B1%E8%BF%AA%E6%A0%BC%E9%85%92%E5%BA%97&waypoints=%E5%8F%B0%E7%81%A3%E4%B8%AD%E6%B2%B9%E7%9F%B3%E6%A3%B9%E7%AB%99&travelmode=driving" target="_blank" rel="noopener">🏨 一鍵開啟回英迪格導航 ↗</a>
+          </div>
+        </div>
+
+        <!-- Route 5 -->
+        <div class="route-card warn">
+          <div class="route-head">
+            <span class="route-title">⑤ Day 3 下午：奮起湖 ➔ 高鐵嘉義站</span>
+            <span class="tag-badge tag-warn">⚠️ 最易導錯 159 甲</span>
+          </div>
+          <p class="route-path">
+            奮起湖老街 ➔ <strong>台灣中油石棹站</strong> ➔ <strong>觸口遊客中心</strong> ➔ 高鐵嘉義站（穩鎖台 18 線，週六下午預留 1.5～2 小時）
+          </p>
+          <div class="btn-row">
+            <a class="pill-btn orange" href="https://www.google.com/maps/dir/?api=1&origin=%E5%A5%AE%E8%B5%B7%E6%B9%96%E8%80%81%E8%A1%97&destination=%E9%AB%98%E9%90%B5%E5%98%89%E7%BE%A9%E7%AB%99&waypoints=%E5%8F%B0%E7%81%A3%E4%B8%AD%E6%B2%B9%E7%9F%B3%E6%A3%B9%E7%AB%99%7C%E8%A7%B8%E5%8F%A3%E9%81%8A%E5%AE%A2%E4%B8%AD%E5%BF%83&travelmode=driving" target="_blank" rel="noopener">⚠️ 一鍵開啟台 18 下山防呆導航 ↗</a>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- ==================== 區塊 5：Day 2（1/22 週五） ==================== -->
-    <section id="day2" class="bg-white rounded-[24px] shadow-sm border border-[#D4EADF] overflow-hidden scroll-mt-16">
-      <div class="washi-tape"></div>
-      <div class="p-4">
-        <!-- 馬卡龍青綠色橫幅 -->
-        <div class="bg-gradient-to-r from-[#5BB99A] to-[#45A384] rounded-2xl px-4 py-3.5 flex items-center justify-between gap-3 shadow-sm mb-4">
-          <div class="flex items-center gap-3.5">
-            <div class="day-badge rounded-xl px-2.5 py-1.5 text-center leading-tight flex-shrink-0 min-w-[56px]">
-              <div class="text-[10px] font-black tracking-wider">DAY</div>
-              <div class="text-xl font-black -mt-0.5">2</div>
-            </div>
-            <div>
-              <div class="text-[11px] font-bold text-[#E6FAF2] tracking-wide">1/22（五）</div>
-              <h2 class="text-[15.5px] sm:text-[17px] font-black text-white leading-snug">
-                巃頂日出・森林遊樂區・英迪格泡湯
-              </h2>
-            </div>
+    <!-- DAY 1 -->
+    <section class="card" id="day1">
+      <div class="day-banner d1">
+        <div class="day-left">
+          <div class="day-badge"><span>DAY</span><span>1</span></div>
+          <div>
+            <h2 class="day-heading">鄒族風味餐、隙頂雲海夕陽</h2>
+            <div class="day-date">1/21 (四)｜輕鬆上山・入住夢蝶民宿</div>
           </div>
-          <div class="text-2xl flex-shrink-0" aria-hidden="true">🌲</div>
         </div>
+        <div class="day-icon" aria-hidden="true">🌄</div>
+      </div>
 
-        <!-- Day 2 台 18 線防呆提示條 -->
-        <div class="rounded-2xl bg-[#FFFBEB] border border-[#FDE68A] p-3.5 mb-4">
-          <div class="flex items-start gap-2">
-            <span class="text-base leading-none mt-0.5">🧭</span>
-            <div class="flex-1 min-w-0">
-              <p class="text-xs font-black text-[#92400E]">台 18 線防呆導航（上園區段）</p>
-              <p class="text-[12px] text-[#78350F] leading-relaxed mt-1">
-                必設中繼點 <strong>中油石棹站（台 18 線 63.5K）</strong>，避免導航亂繞奮起湖，同時是上山前最穩的加油與補給站。
-              </p>
-              <a
-                id="day2-route-btn"
-                href="#"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="mt-2.5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#D97706] text-white hover:bg-[#B45309] active:scale-95 transition shadow-xs"
-              >
-                <span>🗺️ 一鍵開啟 Day 2 台 18 線多點導航</span>
-              </a>
-            </div>
+      <div class="tip-strip">
+        <div class="tip-strip-title">🧭 Day 1 上山防呆提醒（已修正嘉義龍美）</div>
+        高鐵站直接導「游芭絲」容易被帶入窄小鄉道；請點下方多點路線，依序經過「觸口遊客中心」與「嘉義縣番路鄉龍美」再轉進山美方向。
+        <div class="btn-row" style="margin-top:8px;">
+          <a class="pill-btn blue" href="https://www.google.com/maps/dir/?api=1&origin=%E9%AB%98%E9%90%B5%E5%98%89%E7%BE%A9%E7%AB%99&destination=%E6%B8%B8%E8%8A%AD%E7%B5%B2%E9%84%92%E5%AE%B4%E9%A4%90%E5%BB%B3&waypoints=%E8%A7%B8%E5%8F%A3%E9%81%8A%E5%AE%A2%E4%B8%AD%E5%BF%83%7C%E5%98%89%E7%BE%A9%E7%B8%A3%E7%95%AA%E8%B7%AF%E9%84%89%E9%BE%8D%E7%BE%8E&travelmode=driving" target="_blank" rel="noopener">🧭 高鐵站 ➔ 觸口 ➔ 龍美 ➔ 游芭絲 ↗</a>
+        </div>
+      </div>
+
+      <div class="timeline">
+        <div class="stop-row">
+          <div class="cat-dot cat-car">車</div>
+          <div class="stop-main">
+            <span class="stop-time">10:00</span>
+            <h3 class="stop-name">高鐵嘉義站取車出發</h3>
+            <p class="stop-desc">取車檢查胎壓與車燈（確認霧燈開關位置），由台 18 線（阿里山公路）緩緩上山，車程約 1 小時進入山區。</p>
+          </div>
+          <div class="stop-action">
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E9%AB%98%E9%90%B5%E5%98%89%E7%BE%A9%E7%AB%99" target="_blank" rel="noopener">Google</a>
           </div>
         </div>
 
-        <!-- Day 2 方案切換頁籤 -->
-        <div class="bg-[#F2FAF6] p-1.5 rounded-2xl border border-[#D4EADF] flex gap-1.5 mb-5" role="tablist" aria-label="Day 2 行程方案切換">
-          <button
-            type="button"
-            data-day="2"
-            data-plan="A"
-            class="plan-tab-btn flex-1 py-2 px-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer"
-            role="tab"
-          >
-            經典森林放鬆（推薦）
-          </button>
-          <button
-            type="button"
-            data-day="2"
-            data-plan="B"
-            class="plan-tab-btn flex-1 py-2 px-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer"
-            role="tab"
-          >
-            眠月線秘境健行
-          </button>
+        <div class="arrow-divider"><span class="arrow-icon">↓</span><span class="transit-pill">開車・約 40 分（接台 18 線）</span></div>
+
+        <div class="stop-row">
+          <div class="cat-dot cat-nav">導</div>
+          <div class="stop-main">
+            <span class="stop-time">防呆中繼點</span>
+            <h3 class="stop-name">觸口遊客中心 ➔ 嘉義縣番路鄉龍美</h3>
+            <p class="stop-desc">觸口（台 18 線 32K）適合上廁所、買暈車藥與零食；開至龍美（50K）再右轉嘉 129 鄉道進山美方向。</p>
+          </div>
+          <div class="stop-action">
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E5%98%89%E7%BE%A9%E7%B8%A3%E7%95%AA%E8%B7%AF%E9%84%89%E9%BE%8D%E7%BE%8E" target="_blank" rel="noopener">龍美定位</a>
+          </div>
         </div>
 
-        <!-- Day 2 時間軸列表 -->
-        <div id="day2-timeline" class="px-1"></div>
+        <div class="arrow-divider"><span class="arrow-icon">↓</span><span class="transit-pill">開車・約 10–15 分（山路較窄慢行）</span></div>
+
+        <div class="stop-row">
+          <div class="cat-dot cat-eat">吃</div>
+          <div class="stop-main">
+            <span class="stop-time">12:00</span>
+            <h3 class="stop-name">游芭絲鄒宴餐廳 YUPASU</h3>
+            <p class="stop-desc">人氣爆棚的鄒族無菜單／合菜料理，必吃原木烤肉、竹筒飯、馬告時蔬與山葵料理，開放式露台直看山谷景致。（週二、三公休，1/21 有開，務必預約景觀位）</p>
+          </div>
+          <div class="stop-action">
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E6%B8%B8%E8%8A%AD%E7%B5%B2%E9%84%92%E5%AE%B4%E9%A4%90%E5%BB%B3" target="_blank" rel="noopener">Google</a>
+          </div>
+        </div>
+
+        <!-- Inline Back-to-Mengdie Card -->
+        <div class="tip-strip green-dashed">
+          <div class="tip-strip-title">🧭 離開游芭絲 ➔ 回夢蝶防呆導航小卡</div>
+          吃完飯請<strong>原路開回「嘉義縣番路鄉龍美」</strong>接回寬敞的台 18 線（約 10 分鐘後就超好開！），切勿切山美小路。
+          <div class="btn-row" style="margin-top:8px;">
+            <a class="pill-btn" href="https://www.google.com/maps/dir/?api=1&origin=%E6%B8%B8%E8%8A%AD%E7%B5%B2%E9%84%92%E5%AE%B4%E9%A4%90%E5%BB%B3&destination=%E5%A4%A2%E8%9D%B6%E6%B0%91%E5%AE%BF+Siddhartha+Guesthouse&waypoints=%E5%98%89%E7%BE%A9%E7%B8%A3%E7%95%AA%E8%B7%AF%E9%84%89%E9%BE%8D%E7%BE%8E%7C%E4%BA%8C%E5%BB%B6%E5%B9%B3%E6%AD%A5%E9%81%93&travelmode=driving" target="_blank" rel="noopener">🌅 經二延平回夢蝶 ↗</a>
+            <a class="pill-btn teal" href="https://www.google.com/maps/dir/?api=1&origin=%E6%B8%B8%E8%8A%AD%E7%B5%B2%E9%84%92%E5%AE%B4%E9%A4%90%E5%BB%B3&destination=%E5%A4%A2%E8%9D%B6%E6%B0%91%E5%AE%BF+Siddhartha+Guesthouse&waypoints=%E5%98%89%E7%BE%A9%E7%B8%A3%E7%95%AA%E8%B7%AF%E9%84%89%E9%BE%8D%E7%BE%8E&travelmode=driving" target="_blank" rel="noopener">🏡 直達夢蝶民宿 ↗</a>
+          </div>
+        </div>
+
+        <div class="stop-row">
+          <div class="cat-dot cat-play">玩</div>
+          <div class="stop-main">
+            <span class="stop-time">15:00 – 17:30</span>
+            <h3 class="stop-name">隙頂二延平步道＆觀雲平台</h3>
+            <p class="stop-desc">1 月冬季是翻騰雲海與金色落日最壯觀的季節！沿階梯穿梭竹林與茶園（來回約 1～1.5 小時）；不想走太多階梯也可在公路旁「隙頂觀景臺」輕鬆賞景。</p>
+          </div>
+          <div class="stop-action">
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E4%BA%8C%E5%BB%B6%E5%B9%B3%E6%AD%A5%E9%81%93" target="_blank" rel="noopener">Google</a>
+          </div>
+        </div>
+
+        <div class="arrow-divider"><span class="arrow-icon">↓</span><span class="transit-pill">開車・僅約 5 分（台 18 主線）</span></div>
+
+        <div class="stop-row">
+          <div class="cat-dot cat-stay">住</div>
+          <div class="stop-main">
+            <span class="stop-time">17:45</span>
+            <h3 class="stop-name">夢蝶民宿 Siddhartha Guesthouse</h3>
+            <p class="stop-desc">老闆與管家超熱情！晚餐主打自種有機野菜自助小火鍋（冬天超暖胃，記得先確認預約）；晚上天氣清朗時，戶外就能仰望滿天星斗。</p>
+          </div>
+          <div class="stop-action">
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E5%A4%A2%E8%9D%B6%E6%B0%91%E5%AE%BF+Siddhartha+Guesthouse" target="_blank" rel="noopener">Google</a>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- ==================== 區塊 6：Day 3（1/23 週六） ==================== -->
-    <section id="day3" class="bg-white rounded-[24px] shadow-sm border border-[#D4EADF] overflow-hidden scroll-mt-16">
-      <div class="washi-tape"></div>
-      <div class="p-4">
-        <!-- 馬卡龍青綠色橫幅 -->
-        <div class="bg-gradient-to-r from-[#5BB99A] to-[#45A384] rounded-2xl px-4 py-3.5 flex items-center justify-between gap-3 shadow-sm mb-4">
-          <div class="flex items-center gap-3.5">
-            <div class="day-badge rounded-xl px-2.5 py-1.5 text-center leading-tight flex-shrink-0 min-w-[56px]">
-              <div class="text-[10px] font-black tracking-wider">DAY</div>
-              <div class="text-xl font-black -mt-0.5">3</div>
-            </div>
-            <div>
-              <div class="text-[11px] font-bold text-[#E6FAF2] tracking-wide">1/23（六）</div>
-              <h2 class="text-[15.5px] sm:text-[17px] font-black text-white leading-snug">
-                頂樓日出・石棹奮起湖・平安下山
-              </h2>
-            </div>
-          </div>
-          <div class="text-2xl flex-shrink-0" aria-hidden="true">🚂</div>
-        </div>
-
-        <!-- Day 3 下山防呆暖橘警告條 -->
-        <div class="rounded-2xl bg-[#FFF7ED] border-2 border-[#FDBA74] p-3.5 mb-4">
-          <div class="flex items-start gap-2">
-            <span class="text-base leading-none mt-0.5">⚠️</span>
-            <div class="flex-1 min-w-0">
-              <p class="text-xs font-black text-[#C2410C]">下山防呆警告：避開 159 甲（大華公路）！</p>
-              <p class="text-[12px] text-[#9A3412] leading-relaxed mt-1">
-                從奮起湖直接導航高鐵站極易誤走彎多路窄的 <strong>159 甲</strong>！請直接點下方按鈕，依序經 <strong>中油石棹站 ➔ 觸口遊客中心</strong> 穩走台 18 線下山。
-              </p>
-              <a
-                id="day3-route-btn"
-                href="#"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="mt-2.5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#EA580C] text-white hover:bg-[#C2410C] active:scale-95 transition shadow-xs"
-              >
-                <span>🗺️ 一鍵開啟 Day 3 台 18 線下山多點導航</span>
-              </a>
-            </div>
+    <!-- DAY 2 -->
+    <section class="card" id="day2">
+      <div class="day-banner d2">
+        <div class="day-left">
+          <div class="day-badge"><span>DAY</span><span>2</span></div>
+          <div>
+            <h2 class="day-heading">森林芬多精＆英迪格泡湯</h2>
+            <div class="day-date">1/22 (五)｜週五平日人少・可切換方案</div>
           </div>
         </div>
+        <div class="day-icon" aria-hidden="true">🌲</div>
+      </div>
 
-        <!-- Day 3 方案切換頁籤 -->
-        <div class="bg-[#F2FAF6] p-1.5 rounded-2xl border border-[#D4EADF] flex gap-1.5 mb-5" role="tablist" aria-label="Day 3 行程方案切換">
-          <button
-            type="button"
-            data-day="3"
-            data-plan="A"
-            class="plan-tab-btn flex-1 py-2 px-2 rounded-xl text-xs font-bold transition-all cursor-pointer"
-            role="tab"
-          >
-            石棹茶園＋奮起湖慢活
-          </button>
-          <button
-            type="button"
-            data-day="3"
-            data-plan="B"
-            class="plan-tab-btn flex-1 py-2 px-2 rounded-xl text-xs font-bold transition-all cursor-pointer"
-            role="tab"
-          >
-            林鐵本線短程（奮起湖↔十字路）
-          </button>
+      <!-- Day 2 Plan Switcher -->
+      <div class="plan-tabs" role="tablist" aria-label="Day 2 行程方案切換">
+        <button class="plan-tab active" data-group="d2" data-target="d2-plan-a" type="button">🌲 方案 A：經典森林放鬆<br /><small>（推薦・含佐一茶屋）</small></button>
+        <button class="plan-tab" data-group="d2" data-target="d2-plan-b" type="button">🥾 方案 B：眠月線健行<br /><small>（抽中許可證必走）</small></button>
+      </div>
+
+      <div class="tip-strip">
+        <div class="tip-strip-title">🧭 Day 2 上園區防呆路線（台 18 線 57.6K ➔ 89K）</div>
+        鎖定中繼點「台灣中油石棹站」（順便加滿油、買熱飲），沿台 18 線一路順開約 45～50 分鐘即可抵達園區大門。
+        <div class="btn-row" style="margin-top:8px;">
+          <a class="pill-btn blue" href="https://www.google.com/maps/dir/?api=1&origin=%E9%98%BF%E9%87%8C%E5%B1%B1%E8%8B%B1%E8%BF%AA%E6%A0%BC%E9%85%92%E5%BA%97&destination=%E9%98%BF%E9%87%8C%E5%B1%B1%E5%9C%8B%E5%AE%B6%E6%A3%AE%E6%9E%97%E9%81%8A%E6%A8%82%E5%8D%80&waypoints=%E5%8F%B0%E7%81%A3%E4%B8%AD%E6%B2%B9%E7%9F%B3%E6%A3%B9%E7%AB%99&travelmode=driving" target="_blank" rel="noopener">🧭 英迪格 ➔ 石棹中油 ➔ 阿里山園區 ↗</a>
         </div>
+      </div>
 
-        <!-- Day 3 時間軸列表 -->
-        <div id="day3-timeline" class="px-1"></div>
+      <!-- DAY 2 PLAN A -->
+      <div class="plan-pane active" id="d2-plan-a">
+        <div class="timeline">
+          <div class="stop-row">
+            <div class="cat-dot cat-play">玩</div>
+            <div class="stop-main">
+              <span class="stop-time">06:15</span>
+              <h3 class="stop-name">巃頂步道看日出（免早起塞車）</h3>
+              <p class="stop-desc">就在民宿旁！全長僅 300 公尺、步行 10 分鐘即達觀景台（1 月日出約 06:40～06:50），完全不用凌晨 3 點摸黑去擠祝山小火車。</p>
+            </div>
+            <div class="stop-action">
+              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E5%B7%83%E9%A0%82%E6%AD%A5%E9%81%93" target="_blank" rel="noopener">Google</a>
+            </div>
+          </div>
+
+          <div class="arrow-divider"><span class="arrow-icon">↓</span><span class="transit-pill">回民宿吃早餐 ➔ 開車 1 分鐘寄放行李</span></div>
+
+          <div class="stop-row">
+            <div class="cat-dot cat-stay">住</div>
+            <div class="stop-main">
+              <span class="stop-time">09:15</span>
+              <h3 class="stop-name">退房並先寄放行李至阿里山英迪格</h3>
+              <p class="stop-desc">兩間就在隔壁！先把大行李寄放在英迪格櫃台，輕鬆出發前往森林遊樂區。</p>
+            </div>
+            <div class="stop-action">
+              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E9%98%BF%E9%87%8C%E5%B1%B1%E8%8B%B1%E8%BF%AA%E6%A0%BC%E9%85%92%E5%BA%97" target="_blank" rel="noopener">Google</a>
+            </div>
+          </div>
+
+          <div class="arrow-divider"><span class="arrow-icon">↓</span><span class="transit-pill">開車・約 45–50 分（經台灣中油石棹站）</span></div>
+
+          <div class="stop-row">
+            <div class="cat-dot cat-play">玩</div>
+            <div class="stop-main">
+              <span class="stop-time">10:15 – 14:30</span>
+              <h3 class="stop-name">阿里山國家森林遊樂區（省力經典走法）</h3>
+              <p class="stop-desc">搭園區內小火車（沼平線）至沼平車站 ➔ 天空步道、姊妹潭、受鎮宮 ➔ 巨木群棧道欣賞千年紅檜神木 ➔ 神木車站搭小火車返回阿里山車站。（若想加搭 <strong>栩悅號</strong> 阿里山↔二萬平晚霞往復可排於下午）</p>
+            </div>
+            <div class="stop-action">
+              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E9%98%BF%E9%87%8C%E5%B1%B1%E5%9C%8B%E5%AE%B6%E6%A3%AE%E6%9E%97%E9%81%8A%E6%A8%82%E5%8D%80" target="_blank" rel="noopener">Google</a>
+            </div>
+          </div>
+
+          <div class="arrow-divider"><span class="arrow-icon">↓</span><span class="transit-pill">園區內步行（沼平公園／閣之道旁）</span></div>
+
+          <div class="stop-row">
+            <div class="cat-dot cat-eat">吃</div>
+            <div class="stop-main">
+              <span class="stop-time">13:00</span>
+              <h3 class="stop-name">佐一茶屋（園區質感午餐／下午茶）</h3>
+              <p class="stop-desc">藏身森林間的日系木造茶屋，主打暖胃日式茶泡飯、定食與阿里山高山茶點，走完神木步道來這裡歇腳超療癒。</p>
+            </div>
+            <div class="stop-action">
+              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E4%BD%90%E4%B8%80%E8%8C%B6%E5%B1%8B+%E9%98%BF%E9%87%8C%E5%B1%B1" target="_blank" rel="noopener">Google</a>
+            </div>
+          </div>
+
+          <!-- Inline Return to Indigo Card -->
+          <div class="tip-strip blue-dashed">
+            <div class="tip-strip-title">🏨 離開園區 ➔ 回英迪格防呆導航小卡【長下坡提醒】</div>
+            建議 <strong>14:30～15:00 下山</strong>避開天黑與濃霧！此段為連續長下坡，請切換 <strong>S / L 低速檔</strong>搭配引擎煞車；遇濃霧立即開<strong>大燈＋霧燈</strong>。
+            <div class="btn-row" style="margin-top:8px;">
+              <a class="pill-btn blue" href="https://www.google.com/maps/dir/?api=1&origin=%E9%98%BF%E9%87%8C%E5%B1%B1%E5%9C%8B%E5%AE%B6%E6%A3%AE%E6%9E%97%E9%81%8A%E6%A8%82%E5%8D%80&destination=%E9%98%BF%E9%87%8C%E5%B1%B1%E8%8B%B1%E8%BF%AA%E6%A0%BC%E9%85%92%E5%BA%97&waypoints=%E5%8F%B0%E7%81%A3%E4%B8%AD%E6%B2%B9%E7%9F%B3%E6%A3%B9%E7%AB%99&travelmode=driving" target="_blank" rel="noopener">🏨 一鍵開啟回英迪格導航 ↗</a>
+            </div>
+          </div>
+
+          <div class="stop-row">
+            <div class="cat-dot cat-stay">住</div>
+            <div class="stop-main">
+              <span class="stop-time">15:45</span>
+              <h3 class="stop-name">入住阿里山英迪格酒店＆ton'u 粟餐廳</h3>
+              <p class="stop-desc">換上泳衣直衝頂樓（R 樓）無邊際溫水戲水池與熱水池，邊泡湯邊賞雲霧晚霞！晚餐在館內 <strong>ton'u 粟餐廳</strong>享用主餐搭 Semi-Buffet（務必事先訂位）。</p>
+            </div>
+            <div class="stop-action">
+              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E9%98%BF%E9%87%8C%E5%B1%B1%E8%8B%B1%E8%BF%AA%E6%A0%BC%E9%85%92%E5%BA%97" target="_blank" rel="noopener">Google</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAY 2 PLAN B -->
+      <div class="plan-pane" id="d2-plan-b">
+        <div class="timeline">
+          <div class="stop-row">
+            <div class="cat-dot cat-stay">住</div>
+            <div class="stop-main">
+              <span class="stop-time">07:00</span>
+              <h3 class="stop-name">提早退房・寄放行李至英迪格出發</h3>
+              <p class="stop-desc">檢查健行裝備：入園許可證（手機截圖離線存檔）、頭燈、止滑登山鞋、保暖防風外套、雨具、行動糧與足量飲水。</p>
+            </div>
+            <div class="stop-action">
+              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E9%98%BF%E9%87%8C%E5%B1%B1%E8%8B%B1%E8%BF%AA%E6%A0%BC%E9%85%92%E5%BA%97" target="_blank" rel="noopener">Google</a>
+            </div>
+          </div>
+
+          <div class="arrow-divider"><span class="arrow-icon">↓</span><span class="transit-pill">開車・約 50 分（經台灣中油石棹站補給）</span></div>
+
+          <div class="stop-row">
+            <div class="cat-dot cat-play">玩</div>
+            <div class="stop-main">
+              <span class="stop-time">08:15 – 15:15</span>
+              <h3 class="stop-name">眠月線秘境健行（沼平車站起登）</h3>
+              <p class="stop-desc">沿廢棄森林鐵道穿越 24 座高空橋樑與 12 座隧道！全程來回約 18～19 公里（需 6～8 小時），須通過一處拉繩崩壁；若想留力氣泡湯，走到精華的「第 22 號橋樑」折返約 5 小時即可完成。</p>
+            </div>
+            <div class="stop-action">
+              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E6%B2%BC%E5%B9%B3%E8%BB%8A%E7%AB%99" target="_blank" rel="noopener">沼平車站</a>
+            </div>
+          </div>
+
+          <!-- Inline Return to Indigo Card -->
+          <div class="tip-strip blue-dashed">
+            <div class="tip-strip-title">🏨 健行結束 ➔ 回英迪格防呆導航小卡【疲勞＆下坡提醒】</div>
+            走完眠月線雙腿容易痠軟，約 <strong>15:30 下山</strong>請多留意車速，長下坡切 <strong>S / L 低速檔</strong>、遇濃霧開<strong>大燈＋霧燈</strong>，順順開 50 分鐘回飯店！
+            <div class="btn-row" style="margin-top:8px;">
+              <a class="pill-btn blue" href="https://www.google.com/maps/dir/?api=1&origin=%E9%98%BF%E9%87%8C%E5%B1%B1%E5%9C%8B%E5%AE%B6%E6%A3%AE%E6%9E%97%E9%81%8A%E6%A8%82%E5%8D%80&destination=%E9%98%BF%E9%87%8C%E5%B1%B1%E8%8B%B1%E8%BF%AA%E6%A0%BC%E9%85%92%E5%BA%97&waypoints=%E5%8F%B0%E7%81%A3%E4%B8%AD%E6%B2%B9%E7%9F%B3%E6%A3%B9%E7%AB%99&travelmode=driving" target="_blank" rel="noopener">🏨 一鍵開啟回英迪格導航 ↗</a>
+            </div>
+          </div>
+
+          <div class="stop-row">
+            <div class="cat-dot cat-stay">住</div>
+            <div class="stop-main">
+              <span class="stop-time">16:30</span>
+              <h3 class="stop-name">阿里山英迪格酒店 Check-in＆泡湯放鬆</h3>
+              <p class="stop-desc">直上頂樓溫水池好好舒緩走了一整天的雙腿，晚上在館內 ton'u 粟餐廳大快朵頤慶功！</p>
+            </div>
+            <div class="stop-action">
+              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E9%98%BF%E9%87%8C%E5%B1%B1%E8%8B%B1%E8%BF%AA%E6%A0%BC%E9%85%92%E5%BA%97" target="_blank" rel="noopener">Google</a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- ==================== 區塊 7：💬 重要 QA 懶人包 ==================== -->
-    <section id="qa" class="qa-polka-card rounded-[24px] shadow-sm border border-[#F0DFA0] p-5 scroll-mt-16">
-      <div class="text-center mb-6">
-        <h2 class="text-xl font-black text-[#6B4433] flex items-center justify-center gap-2">
-          <span>💬</span>
-          <span>重要 QA 懶人包</span>
-        </h2>
-        <p class="text-xs font-bold text-[#359B73] mt-1">
-          換房、日出、冬季穿搭、搶票時間與山路自駕提醒
-        </p>
+    <!-- DAY 3 -->
+    <section class="card" id="day3">
+      <div class="day-banner d3">
+        <div class="day-left">
+          <div class="day-badge"><span>DAY</span><span>3</span></div>
+          <div>
+            <h2 class="day-heading">頂樓日出、山城慢活＆返程</h2>
+            <div class="day-date">1/23 (六)｜週六人潮多・三種彈性路線</div>
+          </div>
+        </div>
+        <div class="day-icon" aria-hidden="true">🚂</div>
       </div>
 
-      <div id="qa-list" class="space-y-5">
-        <!-- 由 JS 渲染 Q1 ~ Q7 -->
+      <!-- Shared Morning -->
+      <div class="timeline" style="margin-bottom:10px;">
+        <div class="stop-row">
+          <div class="cat-dot cat-stay">住</div>
+          <div class="stop-main">
+            <span class="stop-time">06:30 – 10:30</span>
+            <h3 class="stop-name">英迪格 R 樓頂樓日出＆悠閒早餐</h3>
+            <p class="stop-desc">搭電梯直接上頂樓等日出，飯店備有熱飲與簡單麵包；看完還能回房補眠、慢慢吃早餐，享受慢活退房時光。</p>
+          </div>
+          <div class="stop-action">
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E9%98%BF%E9%87%8C%E5%B1%B1%E8%8B%B1%E8%BF%AA%E6%A0%BC%E9%85%92%E5%BA%97" target="_blank" rel="noopener">Google</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day 3 Plan Switcher -->
+      <div class="plan-tabs" role="tablist" aria-label="Day 3 行程方案切換">
+        <button class="plan-tab active" data-group="d3" data-target="d3-plan-1" type="button">🚂 林鐵本線<br /><small>＋奮起湖</small></button>
+        <button class="plan-tab" data-group="d3" data-target="d3-plan-2" type="button">🍵 石棹步道<br /><small>＋奮起湖</small></button>
+        <button class="plan-tab" data-group="d3" data-target="d3-plan-3" type="button">🥖 HANA廚房<br /><small>部落秘境</small></button>
+      </div>
+
+      <!-- DAY 3 PLAN 1 -->
+      <div class="plan-pane active" id="d3-plan-1">
+        <div class="timeline">
+          <div class="stop-row">
+            <div class="cat-dot cat-train">鐵</div>
+            <div class="stop-main">
+              <span class="stop-time">11:30 – 14:30</span>
+              <h3 class="stop-name">阿里山林鐵本線：奮起湖 ↔ 十字路來回</h3>
+              <p class="stop-desc">10:30 退房把車停在奮起湖車站周邊，搭 <strong>11:30 去程</strong>至十字路車站（12:00 抵達），在小站逛逛拍火車、喝愛玉吃點心，再搭 <strong>13:50 回程</strong>返回奮起湖（14:30 到站）。（車票 1/8 06:00 開搶）</p>
+            </div>
+            <div class="stop-action">
+              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E5%A5%AE%E8%B5%B7%E6%B9%96%E8%BB%8A%E7%AB%99" target="_blank" rel="noopener">奮起湖站</a>
+              <a class="map-btn" style="background:#0f766e;" href="https://www.google.com/maps/search/?api=1&query=%E5%8D%81%E5%AD%97%E8%B7%AF%E8%BB%8A%E7%AB%99" target="_blank" rel="noopener">十字路站</a>
+            </div>
+          </div>
+
+          <div class="arrow-divider"><span class="arrow-icon">↓</span><span class="transit-pill">步行 3 分鐘逛老街買伴手禮</span></div>
+
+          <div class="stop-row">
+            <div class="cat-dot cat-eat">吃</div>
+            <div class="stop-main">
+              <span class="stop-time">14:30 – 15:15</span>
+              <h3 class="stop-name">奮起湖老街外帶美食</h3>
+              <p class="stop-desc">帶上現烤百年檜木甜甜圈、鐵路便當、草仔粿或野生愛玉，準備輕鬆下山返程！</p>
+            </div>
+            <div class="stop-action">
+              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E5%A5%AE%E8%B5%B7%E6%B9%96%E8%80%81%E8%A1%97" target="_blank" rel="noopener">Google</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAY 3 PLAN 2 -->
+      <div class="plan-pane" id="d3-plan-2">
+        <div class="timeline">
+          <div class="stop-row">
+            <div class="cat-dot cat-walk">逛</div>
+            <div class="stop-main">
+              <span class="stop-time">10:45</span>
+              <h3 class="stop-name">石棹步道群（櫻之道／霧之道／茶之道）</h3>
+              <p class="stop-desc">退房開車 10 分鐘即達石棹！想輕鬆拍照推薦僅 130 公尺木棧道「櫻之道」（1 月底有機會遇到早開山櫻），體力好可續走霧之道或茶之道；沿 169 縣道途中可停「169 石棹觀景台」。</p>
+            </div>
+            <div class="stop-action">
+              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E7%9F%B3%E6%A3%B9%E6%AB%BB%E4%B9%8B%E9%81%93" target="_blank" rel="noopener">櫻之道</a>
+            </div>
+          </div>
+
+          <div class="arrow-divider"><span class="arrow-icon">↓</span><span class="transit-pill">開車・約 10–15 分（169 縣道）</span></div>
+
+          <div class="stop-row">
+            <div class="cat-dot cat-eat">吃</div>
+            <div class="stop-main">
+              <span class="stop-time">11:45 – 15:00</span>
+              <h3 class="stop-name">奮起湖老街＆奮起湖老老街（下腳店仔）</h3>
+              <p class="stop-desc">週六中午車位緊繃，建議 11:30～12:00 前抵達。品嚐經典鐵路便當、檜木甜甜圈與愛玉，逛完車庫後往下走一小段到靜謐古樸的「奮起湖老老街」散步超愜意。</p>
+            </div>
+            <div class="stop-action">
+              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E5%A5%AE%E8%B5%B7%E6%B9%96%E8%80%81%E8%A1%97" target="_blank" rel="noopener">老街</a>
+              <a class="map-btn" style="background:#0f766e;" href="https://www.google.com/maps/search/?api=1&query=%E5%A5%AE%E8%B5%B7%E6%B9%96%E8%80%81%E8%80%81%E8%A1%97" target="_blank" rel="noopener">老老街</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAY 3 PLAN 3 -->
+      <div class="plan-pane" id="d3-plan-3">
+        <div class="timeline">
+          <div class="stop-row">
+            <div class="cat-dot cat-eat">吃</div>
+            <div class="stop-main">
+              <span class="stop-time">11:15 – 13:30</span>
+              <h3 class="stop-name">來吉部落・HANA 廚房</h3>
+              <p class="stop-desc">從英迪格出發車程約 35～40 分鐘（往來吉山路較窄請放慢速度）。南非女孩與鄒族男孩打造的超人氣山林餐廳，必吃窯烤披薩、手作肉桂捲麵包與鄒族烤肉盤，建議務必提前預約！</p>
+            </div>
+            <div class="stop-action">
+              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=HANA%E5%BB%9A%E6%88%BF+%E4%BE%86%E5%90%89" target="_blank" rel="noopener">Google</a>
+            </div>
+          </div>
+
+          <div class="arrow-divider"><span class="arrow-icon">↓</span><span class="transit-pill">步行逛部落山豬手作工藝 ➔ 接回石棹台 18 線</span></div>
+
+          <div class="stop-row">
+            <div class="cat-dot cat-walk">逛</div>
+            <div class="stop-main">
+              <span class="stop-time">13:30 – 14:30</span>
+              <h3 class="stop-name">來吉山豬部落散步</h3>
+              <p class="stop-desc">欣賞可愛木雕山豬與部落市集，約 14:30 啟程開回石棹接上台 18 線下山返程。</p>
+            </div>
+            <div class="stop-action">
+              <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E4%BE%86%E5%90%89%E9%83%A8%E8%90%BD" target="_blank" rel="noopener">Google</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Day 3 Critical Downhill Warning -->
+      <div class="tip-strip danger" style="margin-top:12px;">
+        <div class="tip-strip-title">⚠️ Day 3 下山防呆警告（嚴防被導進 159 甲！）</div>
+        從奮起湖直接導航高鐵嘉義站，Google Maps 極易帶你走彎道多且窄的 <strong>159 甲（大華公路）</strong>。請務必點下方一鍵按鈕，鎖定經「台灣中油石棹站 ➔ 觸口遊客中心」走台 18 線穩穩下山（週六下午建議 15:00～15:30 出發，預留 30 分鐘緩衝）。
+        <div class="btn-row" style="margin-top:8px;">
+          <a class="pill-btn orange" href="https://www.google.com/maps/dir/?api=1&origin=%E5%A5%AE%E8%B5%B7%E6%B9%96%E8%80%81%E8%A1%97&destination=%E9%AB%98%E9%90%B5%E5%98%89%E7%BE%A9%E7%AB%99&waypoints=%E5%8F%B0%E7%81%A3%E4%B8%AD%E6%B2%B9%E7%9F%B3%E6%A3%B9%E7%AB%99%7C%E8%A7%B8%E5%8F%A3%E9%81%8A%E5%AE%A2%E4%B8%AD%E5%BF%83&travelmode=driving" target="_blank" rel="noopener">⚠️ 奮起湖 ➔ 石棹 ➔ 觸口 ➔ 高鐵嘉義站 ↗</a>
+        </div>
+      </div>
+
+      <div class="timeline">
+        <div class="stop-row">
+          <div class="cat-dot cat-car">車</div>
+          <div class="stop-main">
+            <span class="stop-time">17:00 – 17:30</span>
+            <h3 class="stop-name">抵達高鐵嘉義站還車・平安賦歸</h3>
+            <p class="stop-desc">還車前確認加油站補油規則，結束充實又悠閒的阿里山 3 天 2 夜慢旅！</p>
+          </div>
+          <div class="stop-action">
+            <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E9%AB%98%E9%90%B5%E5%98%89%E7%BE%A9%E7%AB%99" target="_blank" rel="noopener">Google</a>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- ==================== 頁尾 ==================== -->
-    <footer class="text-center pt-2 pb-4">
-      <div class="inline-block bg-white/85 border border-[#CBE6D8] rounded-full px-4 py-2 text-xs font-medium text-[#4A6B5D] shadow-2xs">
-        🌲 2027/1/21 – 1/23｜阿里山 3 天 2 夜慢旅手帳（台 18 線防呆導航修正版）
+    <!-- QA Section -->
+    <section class="card qa-card" id="qa">
+      <div class="qa-head">
+        <h2>💬 重要 QA 懶人包</h2>
+        <p>出發前與旅途中最常查的 7 個關鍵問題</p>
       </div>
+
+      <div class="qa-list">
+        <div>
+          <div class="qa-q"><span class="qa-num">Q1</span>兩晚住不同飯店，換房搬行李會很麻煩嗎？</div>
+          <div class="qa-a">
+            完全不會！<strong>夢蝶民宿</strong>（龍頭 28 號）和<strong>阿里山英迪格酒店</strong>（龍頭 20 號）都在台 18 線 57.6K 巃頭，<strong>兩間就在隔壁（車程僅 1 分鐘）</strong>。Day 2 退房後先把大行李寄放到英迪格櫃台，就能輕裝開車上園區。
+          </div>
+        </div>
+
+        <div>
+          <div class="qa-q"><span class="qa-num">Q2</span>需要凌晨 3 點起床去搭祝山觀日小火車嗎？</div>
+          <div class="qa-a">
+            建議略過！1 月底觀日小火車約 05:30 發車，從巃頭開上阿里山車站還要近 50 分鐘，等於凌晨 4 點就得摸黑開車。你們住的巃頭本來就是日出絕佳點，Day 2 走 10 分鐘去<strong>巃頂步道</strong>、Day 3 搭電梯到<strong>英迪格 R 樓頂樓</strong>就能輕鬆看日出；想朝聖祝山車站白天搭園區電動車上去即可。
+          </div>
+        </div>
+
+        <div>
+          <div class="qa-q"><span class="qa-num">Q3</span>1 月底阿里山天氣多冷？要帶什麼衣服？</div>
+          <div class="qa-a">
+            1 月下旬是阿里山最冷的時期！清晨看日出與森林遊樂區氣溫常在 <strong>0°C～5°C</strong>（甚至偶有結霜）。務必採洋蔥式穿搭，帶齊<strong>防風羽絨外套、毛帽、手套、暖暖包、好走的止滑鞋</strong>；別忘記帶<strong>泳衣</strong>才能使用英迪格頂樓無邊際溫水池！
+          </div>
+        </div>
+
+        <div>
+          <div class="qa-q"><span class="qa-num">Q4</span>重要搶票與申請日期總整理？</div>
+          <div class="qa-a">
+            • <strong>12/23 (三)</strong>：1/22 眠月線入園許可證抽籤（需提前於林業署登記）。<br />
+            • <strong>12/24 (四) 00:00</strong>：高鐵 1/21 去程開搶。<br />
+            • <strong>12/25 (五) 00:00</strong>：高鐵 1/23 回程開搶。<br />
+            • <strong>1/8 (五) 06:00</strong>：阿里山林鐵 1/23 本線（奮起湖↔十字路）開搶。<br />
+            • <strong>提前 2～4 週</strong>：預約游芭絲鄒宴餐廳、夢蝶晚餐與英迪格 ton'u 粟餐廳。
+          </div>
+        </div>
+
+        <div>
+          <div class="qa-q"><span class="qa-num">Q5</span>福森號、栩悅號觀光列車有機會搭嗎？</div>
+          <div class="qa-a">
+            <strong>福森號</strong>固定週日上山、週一下山，與 1/21～1/23 完全錯開可略過。<strong>栩悅號</strong>固定週五上山，若自駕又想體驗，最順的是 1/22 (五) 下午「阿里山火車站 ↔ 二萬平」晚霞往復路線（原站來回取車），但回英迪格會較晚，稍微壓縮下午飯店放空時間。
+          </div>
+        </div>
+
+        <div>
+          <div class="qa-q"><span class="qa-num">Q6</span>週六去奮起湖好停車嗎？</div>
+          <div class="qa-a">
+            1/23 是週六，中午過後奮起湖車位會非常緊繃。建議照規劃於 <strong>11:30～12:00 前抵達</strong>較容易停到車站周邊或第一／第二停車場；下午 15:00～15:30 啟程下山，預留 30 分鐘車潮緩衝最保險。
+          </div>
+        </div>
+
+        <div>
+          <div class="qa-q"><span class="qa-num">Q7</span>台 18 線自駕好開嗎？濃霧與下坡要注意什麼？</div>
+          <div class="qa-a">
+            台 18 線是標準寬敞雙線柏油路，在台灣高山公路裡算很好開。真正要注意的是：<br />
+            1. <strong>午後濃霧</strong>：下午 2～3 點後隙頂～石棹常起大霧，請開<strong>大燈＋霧燈</strong>（千萬別開遠光燈會反光），盯著地上反光貓眼慢慢開，盡量避開天黑後跑長途山路。<br />
+            2. <strong>長下坡切低速檔</strong>：下山別全程踩煞車以免過熱，改切 <strong>S 檔 / L 檔</strong>搭配引擎煞車。<br />
+            3. <strong>鎖定台 18 線</strong>：善用上方 5 張防呆導航卡，避開 159 甲與窄小鄉道。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      阿里山 3 天 2 夜慢旅手帳｜祝你們雲海大景、日出滿分、旅途平安 ✨
     </footer>
   </main>
 
-  <!-- 右下角懸浮「回到頂部」按鈕 -->
-  <button
-    id="back-to-top"
-    type="button"
-    aria-label="回到頂部"
-    class="fixed bottom-5 right-4 z-50 w-11 h-11 rounded-full bg-[#359B73] text-white shadow-lg border-2 border-white flex items-center justify-center opacity-0 pointer-events-none translate-y-3 transition-all duration-300 hover:bg-[#2A7E5D] active:scale-95 cursor-pointer"
-  >
-    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
-    </svg>
-  </button>
+  <button class="to-top" id="to-top" type="button" aria-label="回到頂部">↑</button>
 
   <script>
-    // =========================================================================
-    // 1. Google Maps 單點搜尋與精準多點路線 URL 設定
-    // =========================================================================
-    function buildGoogleMapsSearchUrl(query) {
-      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
-    }
+    (function () {
+      // 1. Checklist persistence via localStorage
+      var STORAGE_KEY = "alishan_2027_prep_v2";
+      var checkboxes = document.querySelectorAll(".prep-check");
+      var progressBadge = document.getElementById("prep-progress");
 
-    // 三段核心多點防呆路線（已精準鎖定嘉義縣番路鄉龍美與台 18 線中繼點）
-    const MULTI_STOP_ROUTES = {
-      day1: {
-        title: '高鐵嘉義站 ➔ 觸口遊客中心 ➔ 嘉義縣番路鄉龍美 ➔ 游芭絲鄒宴餐廳',
-        note: '已修正嘉義龍美地標・車程約 1 小時 15～25 分',
-        badge: 'Day 1 上山（已修正）',
-        badgeClass: 'bg-[#FEF3C7] text-[#92400E]',
-        url: 'https://www.google.com/maps/dir/?api=1&origin=%E9%AB%98%E9%90%B5%E5%98%89%E7%BE%A9%E7%AB%99&waypoints=%E9%98%BF%E9%87%8C%E5%B1%B1%E5%9C%8B%E5%AE%B6%E9%A2%A8%E6%99%AF%E5%8D%80%E8%A7%B8%E5%8F%A3%E9%81%8A%E5%AE%A2%E4%B8%AD%E5%BF%83%7C%E5%98%89%E7%BE%A9%E7%B8%A3%E7%95%AA%E8%B7%AF%E9%84%89%E9%BE%8D%E7%BE%8E&destination=%E6%B8%B8%E8%8A%AD%E7%B5%B2%E9%84%92%E5%AE%B4%E9%A4%90%E5%BB%B3&travelmode=driving'
-      },
-      day2: {
-        title: '阿里山英迪格酒店 ➔ 中油石棹站 ➔ 阿里山國家森林遊樂區',
-        note: '沿台 18 線直上園區・順道加油補給',
-        badge: 'Day 2 上園區',
-        badgeClass: 'bg-[#E0F2FE] text-[#075985]',
-        url: 'https://www.google.com/maps/dir/?api=1&origin=%E9%98%BF%E9%87%8C%E5%B1%B1%E8%8B%B1%E8%BF%AA%E6%A0%BC%E9%85%92%E5%BA%97&waypoints=%E4%B8%AD%E6%B2%B9%E7%9F%B3%E6%A3%B9%E7%AB%99&destination=%E9%98%BF%E9%87%8C%E5%B1%B1%E5%9C%8B%E5%AE%B6%E6%A3%AE%E6%9E%97%E9%81%8A%E6%A8%82%E5%8D%80&travelmode=driving'
-      },
-      day3: {
-        title: '奮起湖老街 ➔ 中油石棹站 ➔ 觸口遊客中心 ➔ 高鐵嘉義站',
-        note: '強制鎖定台 18 線下山・避開 159 甲窄路',
-        badge: 'Day 3 下山防錯必點',
-        badgeClass: 'bg-[#FFEDD5] text-[#C2410C]',
-        url: 'https://www.google.com/maps/dir/?api=1&origin=%E5%A5%AE%E8%B5%B7%E6%B9%96%E8%80%81%E8%A1%97&waypoints=%E4%B8%AD%E6%B2%B9%E7%9F%B3%E6%A3%B9%E7%AB%99%7C%E9%98%BF%E9%87%8C%E5%B1%B1%E5%9C%8B%E5%AE%B6%E9%A2%A8%E6%99%AF%E5%8D%80%E8%A7%B8%E5%8F%A3%E9%81%8A%E5%AE%A2%E4%B8%AD%E5%BF%83&destination=%E9%AB%98%E9%90%B5%E5%98%89%E7%BE%A9%E7%AB%99&travelmode=driving'
-      }
-    };
-
-    // =========================================================================
-    // 2. 行前準備、行程與 QA 資料
-    // =========================================================================
-    const PREP_ITEMS = [
-      {
-        id: 'prep-transport',
-        title: '交通預訂（高鐵＋租車）',
-        desc: '1/21 去程 12/24 00:00、1/23 回程 12/25 00:00 開搶；高鐵嘉義站租車或包車建議提前 1～2 個月預訂。',
-        links: [
-          { label: '台灣高鐵訂票', url: 'https://www.thsrc.com.tw/' },
-          { label: '嘉義高鐵租車搜尋', url: `https://www.google.com/search?q=${encodeURIComponent('高鐵嘉義站租車')}` }
-        ]
-      },
-      {
-        id: 'prep-stay',
-        title: '住宿確認（夢蝶民宿＋英迪格酒店）',
-        desc: '確認夢蝶有機野菜小火鍋晚餐；提前預訂英迪格 ton\'u 粟餐廳晚餐；記得帶泳衣泡頂樓無邊際溫水池。',
-        links: [
-          { label: '夢蝶民宿地圖', url: buildGoogleMapsSearchUrl('夢蝶民宿 Siddhartha Guesthouse') },
-          { label: '阿里山英迪格地圖', url: buildGoogleMapsSearchUrl('阿里山英迪格酒店') }
-        ]
-      },
-      {
-        id: 'prep-food-ticket',
-        title: '餐廳與門票預約',
-        desc: '游芭絲鄒宴餐廳（週二、三公休，提前 2～4 週訂位備註景觀位）；阿里山森林遊樂區電子門票（森林好好玩掃碼入園）。',
-        links: [
-          { label: '游芭絲訂位搜尋', url: `https://www.google.com/search?q=${encodeURIComponent('游芭絲鄒宴餐廳 訂位')}` },
-          { label: '森林好好玩電子門票', url: 'https://forestpass.welcometw.com/' }
-        ]
-      },
-      {
-        id: 'prep-mianyue',
-        title: '眠月線入園抽籤（選配）',
-        desc: '每日限額 350 人，1/22 入園於 12/23 抽籤（出發前 5～60 天開放登記）。',
-        links: [
-          { label: '林業署申請系統', url: 'https://pa.forest.gov.tw/' }
-        ]
-      },
-      {
-        id: 'prep-train',
-        title: '阿里山林鐵訂票（選配）',
-        desc: '1/23 奮起湖↔十字路本線小火車於 1/8 06:00 開搶；栩悅號（1/22 阿里山↔二萬平）可查雄獅旅遊。',
-        links: [
-          { label: '阿里山林鐵訂票', url: 'https://afrts.forest.gov.tw/' },
-          { label: '栩悅號套票查詢', url: `https://www.google.com/search?q=${encodeURIComponent('雄獅旅遊 栩悅號 阿里山 二萬平')}` }
-        ]
-      }
-    ];
-
-    // 分類圓示顏色設定
-    const CATEGORY_META = {
-      '車': { bg: '#4B5563' }, // 深灰
-      '導': { bg: '#F59E0B' }, // 琥珀黃
-      '吃': { bg: '#F97316' }, // 橘色
-      '玩': { bg: '#EF4444' }, // 紅色
-      '逛': { bg: '#14B8A6' }, // 藍綠
-      '住': { bg: '#3B82F6' }  // 藍色
-    };
-
-    const TAG_STYLES = {
-      '必預約': 'bg-[#FEE2E2] text-[#B91C1C] border-[#FECACA]',
-      '已訂': 'bg-[#DBEAFE] text-[#1D4ED8] border-[#BFDBFE]',
-      '防呆中繼點': 'bg-[#FEF3C7] text-[#92400E] border-[#FDE68A]',
-      '需許可證': 'bg-[#F3E8FF] text-[#7E22CE] border-[#E9D5FF]'
-    };
-
-    // Day 1 行程節點
-    const DAY1_ITEMS = [
-      {
-        cat: '車',
-        name: '高鐵嘉義站取車',
-        desc: '約 10:00 取車沿台 18 線出發，檢查油量與煞車後輕鬆上山。',
-        mapQuery: '高鐵嘉義站'
-      },
-      {
-        cat: '導',
-        name: '觸口遊客中心',
-        tag: '防呆中繼點',
-        desc: '台 18 線 32K 防呆中繼點，確保接上寬敞主線，順便上廁所與補給。',
-        mapQuery: '阿里山國家風景區觸口遊客中心'
-      },
-      {
-        cat: '導',
-        name: '嘉義縣番路鄉龍美',
-        tag: '防呆中繼點',
-        desc: '台 18 線 50K 防呆中繼點，從此轉往山美方向；午餐後務必原路回龍美接回台 18 線。',
-        mapQuery: '嘉義縣番路鄉龍美'
-      },
-      {
-        cat: '吃',
-        name: '游芭絲鄒宴餐廳',
-        tag: '必預約',
-        desc: '原木烤肉、竹筒飯、山谷景觀位（週二、三公休，建議提前 2～4 週預約）。',
-        mapQuery: '游芭絲鄒宴餐廳'
-      },
-      {
-        cat: '玩',
-        name: '二延平步道 / 隙頂觀雲平台',
-        desc: '15:00～17:30 欣賞冬季茶園雲海與金色落日，趁天黑前結束避開濃霧。',
-        mapQuery: '隙頂二延平步道'
-      },
-      {
-        cat: '住',
-        name: '夢蝶民宿 Siddhartha Guesthouse',
-        tag: '已訂',
-        desc: '看完夕陽開 5 分鐘即達，享用有機野菜自助小火鍋、夜間觀星。',
-        mapQuery: '夢蝶民宿 Siddhartha Guesthouse'
-      }
-    ];
-
-    // Day 2 行程節點（Tab 1 / Tab 2）
-    const DAY2_PLANS = {
-      A: [
-        {
-          cat: '玩',
-          name: '巃頂步道日出',
-          desc: '06:15 出發步行 10 分鐘即達觀景台，免早起塞車也能輕鬆賞日出。',
-          mapQuery: '巃頂步道'
-        },
-        {
-          cat: '住',
-          name: '夢蝶早餐退房＆行李寄放英迪格',
-          desc: '享用民宿手作早餐後退房，先將行李寄放隔壁車程 1 分鐘的阿里山英迪格酒店。',
-          mapQuery: '阿里山英迪格酒店'
-        },
-        {
-          cat: '導',
-          name: '中油石棹站',
-          tag: '防呆中繼點',
-          desc: '台 18 線 63.5K 加油補給站，設為中繼點可避免導航亂繞奮起湖。',
-          mapQuery: '中油石棹站'
-        },
-        {
-          cat: '玩',
-          name: '阿里山國家森林遊樂區',
-          desc: '09:30 出發，搭沼平線小火車→姊妹潭→受鎮宮→巨木群棧道→神木線，14:30 下山（選配：栩悅號阿里山↔二萬平）。',
-          mapQuery: '阿里山國家森林遊樂區'
-        },
-        {
-          cat: '住',
-          name: '阿里山英迪格酒店',
-          tag: '已訂',
-          desc: '15:30 入住，泡頂樓無邊際溫水池看晚霞，享用 ton\'u 粟餐廳晚餐。',
-          mapQuery: '阿里山英迪格酒店'
+      function loadState() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        } catch (e) {
+          return {};
         }
-      ],
-      B: [
-        {
-          cat: '住',
-          name: '07:00 退房寄放行李於英迪格',
-          desc: '清晨整理退房並將大件行李寄放隔壁阿里山英迪格酒店，輕裝上山。',
-          mapQuery: '阿里山英迪格酒店'
-        },
-        {
-          cat: '導',
-          name: '中油石棹站',
-          tag: '防呆中繼點',
-          desc: '台 18 線 63.5K 確認油量與行動糧，沿台 18 線直上森林遊樂區。',
-          mapQuery: '中油石棹站'
-        },
-        {
-          cat: '玩',
-          name: '阿里山國家森林遊樂區・眠月線',
-          tag: '需許可證',
-          desc: '08:15 沼平車站起登，需備妥許可證、頭燈、止滑鞋，來回 6～8 小時或第 22 號橋折返，15:30 下山。',
-          mapQuery: '阿里山 沼平車站'
-        },
-        {
-          cat: '住',
-          name: '阿里山英迪格酒店 Check-in',
-          tag: '已訂',
-          desc: '16:30 抵達飯店辦理入住，直接泡頂樓溫水池舒緩雙腿、享用 ton\'u 粟餐廳晚餐。',
-          mapQuery: '阿里山英迪格酒店'
+      }
+
+      function saveState(state) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function updateChecklistUI() {
+        var state = loadState();
+        var doneCount = 0;
+        checkboxes.forEach(function (cb) {
+          var item = cb.closest(".prep-item");
+          var id = item.getAttribute("data-prep-id");
+          var checked = !!state[id];
+          cb.checked = checked;
+          item.classList.toggle("done", checked);
+          if (checked) doneCount++;
+        });
+        if (progressBadge) {
+          progressBadge.textContent = "已完成 " + doneCount + " / " + checkboxes.length;
         }
-      ]
-    };
-
-    // Day 3 行程節點（Tab 1 / Tab 2）
-    const DAY3_PLANS = {
-      A: [
-        {
-          cat: '住',
-          name: '英迪格頂樓日出＆早餐',
-          desc: '搭電梯直上頂樓賞日出、悠閒吃早餐，一路慢活到 11:00 退房。',
-          mapQuery: '阿里山英迪格酒店'
-        },
-        {
-          cat: '玩',
-          name: '石棹步道群（櫻之道／霧之道／茶之道）',
-          desc: '退房後開車約 10 分鐘抵達石棹，依體力挑選平緩好拍的茶園竹林木棧道散步。',
-          mapQuery: '石棹櫻之道'
-        },
-        {
-          cat: '逛',
-          name: '奮起湖老街＆老老街',
-          desc: '建議 11:30 前抵達較好停車；必吃鐵路便當、百年檜木甜甜圈與野生愛玉，順遊靜謐老老街。',
-          mapQuery: '奮起湖老街'
-        },
-        {
-          cat: '導',
-          name: '中油石棹站 ➔ 觸口遊客中心',
-          tag: '防呆中繼點',
-          desc: '下山必經台 18 線雙中繼點，徹底避開彎多路窄的 159 甲（大華公路）。',
-          mapQuery: '中油石棹站'
-        },
-        {
-          cat: '車',
-          name: '15:00～15:30 返程高鐵嘉義站',
-          desc: '週六下山偶有車潮，預留 30 分鐘還車緩衝，平安結束阿里山慢旅。',
-          mapQuery: '高鐵嘉義站'
-        }
-      ],
-      B: [
-        {
-          cat: '住',
-          name: '英迪格頂樓日出＆早餐',
-          desc: '頂樓賞日出與早餐後，10:30 退房出發前往奮起湖車站。',
-          mapQuery: '阿里山英迪格酒店'
-        },
-        {
-          cat: '車',
-          name: '奮起湖車站停車',
-          desc: '提早抵達奮起湖周邊停車並至車站報到候車。',
-          mapQuery: '奮起湖車站'
-        },
-        {
-          cat: '玩',
-          name: '阿里山林鐵本線（奮起湖↔十字路）',
-          desc: '11:30 奮起湖出發 → 12:00 抵達十字路車站逛小站吃點心 → 13:50 回程 → 14:30 返抵奮起湖。',
-          mapQuery: '十字路車站'
-        },
-        {
-          cat: '逛',
-          name: '奮起湖採買伴手禮',
-          desc: '下火車後順道買檜木甜甜圈與在地名產，準備啟程下山。',
-          mapQuery: '奮起湖老街'
-        },
-        {
-          cat: '導',
-          name: '中油石棹站 ➔ 觸口遊客中心',
-          tag: '防呆中繼點',
-          desc: '先導回石棹再經觸口，全程鎖定台 18 線下山避開 159 甲。',
-          mapQuery: '中油石棹站'
-        },
-        {
-          cat: '車',
-          name: '15:00～15:30 返程高鐵嘉義站',
-          desc: '順順沿台 18 線接中埔交流道回高鐵嘉義站還車返程。',
-          mapQuery: '高鐵嘉義站'
-        }
-      ]
-    };
-
-    // 重要 QA（Q1 ~ Q7）
-    const QA_ITEMS = [
-      {
-        num: 'Q1',
-        q: '兩晚換飯店會麻煩嗎？',
-        a: '完全不麻煩！夢蝶民宿與阿里山英迪格酒店都在台 18 線 57.6K 巃頭、兩間就在隔壁（車程僅 1 分鐘），Day 2 退房後先開車去英迪格寄放行李再上山即可。'
-      },
-      {
-        num: 'Q2',
-        q: '需要凌晨 3 點去搭祝山小火車嗎？',
-        a: '免折騰！Day 2 走夢蝶旁的巃頂步道只要 10 分鐘、Day 3 直接搭電梯到英迪格頂樓就能看日出，看完還能回去吃早餐或補眠。'
-      },
-      {
-        num: 'Q3',
-        q: '1 月底阿里山穿搭建議？',
-        a: '1 月下旬清晨氣溫常在 0°C～5°C 甚至偶有結霜，務必採洋蔥式穿搭，備齊防風保暖外套、發熱衣、毛帽、手套與暖暖包（住英迪格也別忘記帶泳衣）。'
-      },
-      {
-        num: 'Q4',
-        q: '關鍵搶票與抽籤時間？',
-        a: '① 12/23：1/22 眠月線入園抽籤。\n② 12/24～12/25 00:00：高鐵嘉義站去回程開搶。\n③ 1/8 06:00：1/23 阿里山林鐵本線（奮起湖↔十字路）開搶。'
-      },
-      {
-        num: 'Q5',
-        q: '觀光列車（栩悅號／福森號）適合排嗎？',
-        a: '福森號固定週日上山、週一下山，與行程日期完全錯開；1/22（五）下午的「栩悅號（阿里山↔二萬平）」原站往復是唯一不卡車的選配體驗。'
-      },
-      {
-        num: 'Q6',
-        q: '週六奮起湖停車提醒？',
-        a: 'Day 3 適逢週六，奮起湖中午過後車位非常緊繃，建議 11:30 前抵達較容易找到車位。'
-      },
-      {
-        num: 'Q7',
-        q: '自駕遇濃霧與長下坡注意事項？',
-        a: '午後山腰極易起濃霧，務必開「大燈＋霧燈」並禁止開遠光燈（會整片反光更看不清）；長下坡切 S / L 低速檔搭配引擎煞車；行程盡量安排天黑前抵達飯店。'
-      }
-    ];
-
-    // =========================================================================
-    // 3. LocalStorage 輔助函式
-    // =========================================================================
-    const STORAGE_KEY_PREP = 'alishan_2027_v3_prep';
-    const STORAGE_KEY_PLANS = 'alishan_2027_v3_plans';
-
-    function loadStorage(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
-      } catch (e) {
-        return fallback;
-      }
-    }
-
-    function saveStorage(key, value) {
-      try {
-        localStorage.setItem(key, JSON.stringify(value));
-      } catch (e) {
-        // 忽略無痕模式或儲存限制
-      }
-    }
-
-    // =========================================================================
-    // 4. 渲染：行前準備一覽表
-    // =========================================================================
-    let prepCheckedState = loadStorage(STORAGE_KEY_PREP, {});
-
-    function renderPrepList() {
-      const container = document.getElementById('prep-list');
-      const progressEl = document.getElementById('prep-progress');
-      if (!container) return;
-
-      let doneCount = 0;
-      container.innerHTML = PREP_ITEMS.map((item) => {
-        const isChecked = Boolean(prepCheckedState[item.id]);
-        if (isChecked) doneCount++;
-
-        const buttonsHtml = item.links
-          .map(
-            (btn) => `
-              <a
-                href="${btn.url}"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold bg-[#359B73] text-white hover:bg-[#2A7E5D] active:scale-95 transition shadow-2xs"
-              >
-                <span>${btn.label}</span>
-                <svg class="w-3 h-3 opacity-85" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                </svg>
-              </a>
-            `
-          )
-          .join('');
-
-        return `
-          <div class="prep-card ${isChecked ? 'is-checked' : ''} rounded-2xl border-[1.5px] border-dashed border-[#3FA67E] p-3.5 transition-colors bg-white">
-            <div class="flex items-start justify-between gap-2.5">
-              <h3 class="prep-title text-[14px] font-bold text-[#1F513D] leading-snug pt-0.5">
-                ${item.title}
-              </h3>
-              <label class="flex items-center justify-center w-7 h-7 rounded-lg cursor-pointer flex-shrink-0 hover:bg-[#EBF7F0] transition" title="標記完成">
-                <input
-                  type="checkbox"
-                  data-prep-id="${item.id}"
-                  ${isChecked ? 'checked' : ''}
-                  class="prep-checkbox w-4 h-4 accent-[#359B73] rounded cursor-pointer"
-                />
-              </label>
-            </div>
-            <p class="text-[12.5px] text-[#4A5568] leading-relaxed mt-1.5 mb-3">
-              ${item.desc}
-            </p>
-            <div class="flex flex-wrap gap-2">
-              ${buttonsHtml}
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      if (progressEl) {
-        progressEl.textContent = `已完成 ${doneCount} / ${PREP_ITEMS.length}`;
       }
 
-      container.querySelectorAll('.prep-checkbox').forEach((cb) => {
-        cb.addEventListener('change', (e) => {
-          const id = e.target.getAttribute('data-prep-id');
-          prepCheckedState[id] = e.target.checked;
-          saveStorage(STORAGE_KEY_PREP, prepCheckedState);
-          renderPrepList();
+      checkboxes.forEach(function (cb) {
+        cb.addEventListener("change", function () {
+          var state = loadState();
+          var item = cb.closest(".prep-item");
+          var id = item.getAttribute("data-prep-id");
+          state[id] = cb.checked;
+          saveState(state);
+          updateChecklistUI();
         });
       });
-    }
 
-    // =========================================================================
-    // 5. 渲染：每日時間軸卡片
-    // =========================================================================
-    function renderTimeline(containerId, items) {
-      const container = document.getElementById(containerId);
-      if (!container) return;
+      updateChecklistUI();
 
-      container.innerHTML = items
-        .map((item, idx) => {
-          const catMeta = CATEGORY_META[item.cat] || { bg: '#4B5563' };
-          const tagHtml = item.tag
-            ? `<span class="inline-block align-middle ml-1.5 px-2 py-0.5 rounded-full text-[10.5px] font-bold border ${TAG_STYLES[item.tag] || 'bg-gray-100 text-gray-700 border-gray-200'}">${item.tag}</span>`
-            : '';
-          const arrowHtml =
-            idx < items.length - 1
-              ? `
-                <div class="flex items-center my-1.5">
-                  <div class="w-9 flex justify-center">
-                    <span class="text-[#E68A3E] text-sm font-bold leading-none select-none">↓</span>
-                  </div>
-                </div>
-              `
-              : '';
+      // 2. Plan Tab Switcher (Day 2 & Day 3)
+      var tabButtons = document.querySelectorAll(".plan-tab");
+      tabButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var group = btn.getAttribute("data-group");
+          var targetId = btn.getAttribute("data-target");
 
-          return `
-            <div class="animate-fade-slide">
-              <div class="flex items-start gap-3">
-                <!-- 左側：彩色圓形單字分類標籤 -->
-                <div
-                  class="w-9 h-9 rounded-full flex items-center justify-center text-white font-black text-sm flex-shrink-0 shadow-2xs mt-0.5"
-                  style="background-color: ${catMeta.bg};"
-                >
-                  ${item.cat}
-                </div>
+          document.querySelectorAll('.plan-tab[data-group="' + group + '"]').forEach(function (b) {
+            b.classList.remove("active");
+          });
+          btn.classList.add("active");
 
-                <!-- 中間：地點名稱、標籤與精簡備註 -->
-                <div class="flex-1 min-w-0">
-                  <h3 class="text-[14px] font-bold text-[#2D3748] leading-snug">
-                    <span>${item.name}</span>${tagHtml}
-                  </h3>
-                  <p class="text-[12.5px] text-[#5A6577] leading-relaxed mt-1">
-                    ${item.desc}
-                  </p>
-                </div>
-
-                <!-- 右側：藍色 Google 一鍵地圖搜尋按鈕 -->
-                <div class="flex-shrink-0 pt-0.5">
-                  <a
-                    href="${buildGoogleMapsSearchUrl(item.mapQuery)}"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex items-center justify-center px-3 py-1.5 rounded-full bg-[#3B82F6] text-white text-[11.5px] font-bold hover:bg-[#2563EB] active:scale-95 transition shadow-2xs"
-                  >
-                    Google
-                  </a>
-                </div>
-              </div>
-              ${arrowHtml}
-            </div>
-          `;
-        })
-        .join('');
-    }
-
-    // =========================================================================
-    // 6. Day 2 與 Day 3 方案切換邏輯
-    // =========================================================================
-    let selectedPlans = loadStorage(STORAGE_KEY_PLANS, { day2: 'A', day3: 'A' });
-
-    function updatePlanTabsUI() {
-      document.querySelectorAll('.plan-tab-btn').forEach((btn) => {
-        const day = btn.getAttribute('data-day');
-        const plan = btn.getAttribute('data-plan');
-        const isActive = selectedPlans[`day${day}`] === plan;
-
-        if (isActive) {
-          btn.classList.add('bg-[#359B73]', 'text-white', 'shadow-sm');
-          btn.classList.remove('bg-transparent', 'text-[#3B6B56]', 'hover:bg-[#E2F3EA]');
-          btn.setAttribute('aria-selected', 'true');
-        } else {
-          btn.classList.remove('bg-[#359B73]', 'text-white', 'shadow-sm');
-          btn.classList.add('bg-transparent', 'text-[#3B6B56]', 'hover:bg-[#E2F3EA]');
-          btn.setAttribute('aria-selected', 'false');
-        }
-      });
-    }
-
-    function renderDay2() {
-      const planKey = selectedPlans.day2 in DAY2_PLANS ? selectedPlans.day2 : 'A';
-      renderTimeline('day2-timeline', DAY2_PLANS[planKey]);
-    }
-
-    function renderDay3() {
-      const planKey = selectedPlans.day3 in DAY3_PLANS ? selectedPlans.day3 : 'A';
-      renderTimeline('day3-timeline', DAY3_PLANS[planKey]);
-    }
-
-    function initPlanSwitchers() {
-      document.querySelectorAll('.plan-tab-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const day = btn.getAttribute('data-day');
-          const plan = btn.getAttribute('data-plan');
-          selectedPlans[`day${day}`] = plan;
-          saveStorage(STORAGE_KEY_PLANS, selectedPlans);
-          updatePlanTabsUI();
-          if (day === '2') renderDay2();
-          if (day === '3') renderDay3();
+          var section = btn.closest("section");
+          section.querySelectorAll(".plan-pane").forEach(function (pane) {
+            pane.classList.toggle("active", pane.id === targetId);
+          });
         });
       });
-      updatePlanTabsUI();
-    }
 
-    // =========================================================================
-    // 7. 渲染：各日多點導航按鈕 ＋ 台 18 線副駕速查卡
-    // =========================================================================
-    function initMultiStopRoutes() {
-      const d1Btn = document.getElementById('day1-route-btn');
-      const d2Btn = document.getElementById('day2-route-btn');
-      const d3Btn = document.getElementById('day3-route-btn');
-      if (d1Btn) d1Btn.href = MULTI_STOP_ROUTES.day1.url;
-      if (d2Btn) d2Btn.href = MULTI_STOP_ROUTES.day2.url;
-      if (d3Btn) d3Btn.href = MULTI_STOP_ROUTES.day3.url;
-
-      const quickList = document.getElementById('quick-nav-list');
-      if (!quickList) return;
-
-      const orderedRoutes = [MULTI_STOP_ROUTES.day1, MULTI_STOP_ROUTES.day2, MULTI_STOP_ROUTES.day3];
-      quickList.innerHTML = orderedRoutes
-        .map(
-          (route) => `
-            <a
-              href="${route.url}"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="block rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] hover:bg-[#FFF7ED] hover:border-[#FDBA74] p-3.5 transition group"
-            >
-              <div class="flex items-center justify-between gap-2 mb-1">
-                <span class="px-2 py-0.5 rounded-full text-[10.5px] font-bold ${route.badgeClass}">
-                  ${route.badge}
-                </span>
-                <span class="text-[11px] font-bold text-[#2563EB] group-hover:underline flex items-center gap-0.5">
-                  開啟導航
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                  </svg>
-                </span>
-              </div>
-              <p class="text-[13px] font-bold text-[#1E293B] leading-snug">
-                ${route.title}
-              </p>
-              <p class="text-[11.5px] text-[#64748B] mt-1">
-                ${route.note}
-              </p>
-            </a>
-          `
-        )
-        .join('');
-    }
-
-    // =========================================================================
-    // 8. 渲染：重要 QA（Q1 ~ Q7）
-    // =========================================================================
-    function renderQA() {
-      const container = document.getElementById('qa-list');
-      if (!container) return;
-
-      container.innerHTML = QA_ITEMS.map((item) => {
-        const formattedAnswer = item.a.replace(/\n/g, '<br/>');
-        return `
-          <div>
-            <div class="relative flex items-center mb-2">
-              <div class="relative z-10 w-8 h-8 rounded-full bg-[#E8913A] text-white font-black text-xs flex items-center justify-center shadow-sm border-2 border-[#FFF8E1] flex-shrink-0">
-                ${item.num}
-              </div>
-              <div class="-ml-3 pl-5 pr-4 py-1.5 rounded-full bg-[#6B4433] text-white text-[13px] font-bold shadow-2xs">
-                ${item.q}
-              </div>
-            </div>
-            <div class="ml-3 bg-white rounded-2xl px-4 py-3 text-[13px] text-[#374151] leading-relaxed shadow-2xs border border-[#F3E5B5]">
-              ${formattedAnswer}
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    // =========================================================================
-    // 9. 回到頂部懸浮按鈕
-    // =========================================================================
-    function initBackToTop() {
-      const btn = document.getElementById('back-to-top');
-      if (!btn) return;
-
-      window.addEventListener('scroll', () => {
-        if (window.scrollY > 260) {
-          btn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-3');
-          btn.classList.add('opacity-100', 'pointer-events-auto', 'translate-y-0');
+      // 3. Back-to-top Button
+      var toTopBtn = document.getElementById("to-top");
+      window.addEventListener("scroll", function () {
+        if (window.scrollY > 360) {
+          toTopBtn.classList.add("show");
         } else {
-          btn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-3');
-          btn.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0');
+          toTopBtn.classList.remove("show");
         }
-      });
+      }, { passive: true });
 
-      btn.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+      toTopBtn.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
       });
-    }
-
-    // =========================================================================
-    // 10. 頁面初始化
-    // =========================================================================
-    document.addEventListener('DOMContentLoaded', () => {
-      renderPrepList();
-      initMultiStopRoutes();
-      renderTimeline('day1-timeline', DAY1_ITEMS);
-      initPlanSwitchers();
-      renderDay2();
-      renderDay3();
-      renderQA();
-      initBackToTop();
-    });
+    })();
   </script>
 </body>
 </html>
