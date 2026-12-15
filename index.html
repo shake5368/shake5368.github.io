@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>阿里山 3 天 2 夜慢旅手帳｜最終完整版 v3.1</title>
+  <title>阿里山 3 天 2 夜慢旅手帳｜最終完整版 v3.2</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
@@ -779,6 +779,14 @@
       padding: 8px 2px;
     }
 
+    .stop-row.optional-stop {
+      background: #f4fbf7;
+      border: 1.5px dashed #74c69d;
+      border-radius: 14px;
+      padding: 10px 10px;
+      margin: 6px 0;
+    }
+
     .cat-dot {
       width: 34px;
       height: 34px;
@@ -817,6 +825,11 @@
       padding: 1px 8px;
       border-radius: 6px;
       margin-bottom: 4px;
+    }
+
+    .stop-time.opt-badge {
+      background: #dcfce7;
+      color: #166534;
     }
 
     .stop-name {
@@ -1114,7 +1127,7 @@
 <body>
 
   <!-- Embedded default state for exported updates -->
-  <script id="embedded-state" type="application/json">{"version":"v3.1","prep":{},"statuses":{},"edits":{},"customStops":{"day1":[],"d2-plan-a":[],"d2-plan-b":[],"d3-plan-1":[],"d3-plan-2":[],"d3-plan-3":[]}}</script>
+  <script id="embedded-state" type="application/json">{"version":"v3.2","prep":{},"statuses":{},"edits":{},"customStops":{"day1":[],"d2-plan-a":[],"d2-plan-b":[],"d3-plan-1":[],"d3-plan-2":[],"d3-plan-3":[]}}</script>
 
   <!-- Sticky Quick Navigation -->
   <nav class="sticky-nav" aria-label="快速跳轉導覽列">
@@ -1149,7 +1162,7 @@
       <div class="washi-bar"></div>
       <div class="hero-grid">
         <div>
-          <div class="hero-kicker">ALISHAN, TAIWAN <span class="ver-pill">最終完整版 v3.1</span></div>
+          <div class="hero-kicker">ALISHAN, TAIWAN <span class="ver-pill">最終完整版 v3.2</span></div>
           <h1 class="hero-title" data-editable="hero-title">阿里山</h1>
           <div class="hero-sub" data-editable="hero-sub">3 天 2 夜慢旅手帳｜2027/1/21 (四) – 1/23 (六)</div>
           <div class="stay-pill">
@@ -1190,9 +1203,9 @@
       </div>
 
       <div class="hero-badges">
-        <span class="mini-chip">🚂 林鐵時刻已校對 13:21 回程</span>
-        <span class="mini-chip">⏰ 最新搶票行事曆</span>
-        <span class="mini-chip">🚗 台 18 線 5 區防呆導航</span>
+        <span class="mini-chip">🅿️ 電子票免 100 元停車費</span>
+        <span class="mini-chip">🌲 含水山療癒步道備選</span>
+        <span class="mini-chip">🚧 台 18 線明隧道管制提醒</span>
       </div>
 
       <div class="legend">
@@ -1242,8 +1255,8 @@
             <span><strong>林鐵本線 1/23 (六) 奮起湖 ↔ 十字路</strong>開搶（實測可線上勾選去回程對號座，須約 10 分鐘內線上刷卡）。</span>
           </div>
           <div class="ticket-row">
-            <span class="ticket-date chill">免搶票</span>
-            <span>森林遊樂區<strong>純入園電子全票</strong>（出發前買）；園區內<strong>沼平線／神木線小火車當天現場買即可</strong>！</span>
+            <span class="ticket-date chill">免搶票＋省錢</span>
+            <span>在「森林好好玩」單買<strong>純入園電子全票</strong>（掃 QR Code 入園<strong>免 100 元小型車停車費</strong>，一人代表可買多人票）；園區內<strong>沼平線／神木線小火車當天現場買即可</strong>！</span>
           </div>
         </div>
       </div>
@@ -1285,7 +1298,8 @@
           <p class="prep-desc" data-editable="prep-3-desc">
             • Day 1 午餐「<strong>游芭絲鄒宴餐廳</strong>」（週二、三公休，1/21 有開，備註景觀位）<br />
             • Day 2 下午「<strong>佐一茶屋</strong>」（樂野 63.7K，電話訂位；窗景三席限現場）<br />
-            • Day 2 晚餐「<strong>英迪格 ton'u 粟餐廳</strong>」（TableCheck 或致電訂位）
+            • Day 2 晚餐「<strong>英迪格 ton'u 粟餐廳</strong>」（TableCheck 或致電訂位）<br />
+            • <em>石棹熱食備案：</em>若上下山臨時想在石棹吃正餐，網友推<strong>石棹羊肉爐</strong>。
           </p>
           <div class="btn-row">
             <a class="pill-btn" href="https://www.google.com/maps/search/?api=1&query=%E6%B8%B8%E8%8A%AD%E7%B5%B2%E9%84%92%E5%AE%B4%E9%A4%90%E5%BB%B3" target="_blank" rel="noopener">游芭絲 ↗</a>
@@ -1343,11 +1357,11 @@
 
         <div class="prep-item" data-prep-id="prep-7">
           <div class="prep-top">
-            <label class="prep-name" for="chk-7">7. 森林遊樂區「純入園電子票」＆冬季裝備</label>
+            <label class="prep-name" for="chk-7">7. 森林遊樂區「純入園電子票（免 100 元停車費）」＆裝備</label>
             <input type="checkbox" class="prep-check" id="chk-7" />
           </div>
           <p class="prep-desc" data-editable="prep-7-desc">
-            在「森林好好玩」<strong>只單買「純入園全票」即可</strong>（別買祝山線或反方向神木線套票）；園區內的<strong>沼平線與神木線小火車當天現場買票即可</strong>，免搶票更有彈性！1 月底清晨 <strong>0°C～5°C</strong>，帶齊防風羽絨衣、毛帽、手套、暖暖包、止滑鞋、泳衣與暈車藥。
+            在「森林好好玩」<strong>單買「純入園全票」即可</strong>（別買祝山線或反方向神木線套票）：<strong>掃線上電子票 QR Code 入園可免小型車停車費 100 元</strong>（一人代表即可買多人票；若中途出園看夕陽，出園前向售票人員領手寫蓋章券可免費再入園）。園區內有 7-11、沼平站、受鎮宮可補給；<strong>沼平線／神木線小火車當天現場買票即可</strong>！1 月底清晨 <strong>0°C～5°C</strong>，帶齊防風羽絨衣、毛帽、手套、暖暖包、止滑鞋、泳衣與暈車藥。
           </p>
           <div class="btn-row">
             <a class="pill-btn" href="https://forestpass.welcometw.com/" target="_blank" rel="noopener">森林好好玩電子票 ↗</a>
@@ -1364,12 +1378,16 @@
       </div>
 
       <div class="nav-check-box">
-        <strong>🚦 出發前 3 秒防呆檢查（副駕必看）：</strong>
+        <strong>🚦 出發前 3 秒防呆檢查＆施工管制提醒（副駕必看）：</strong>
         <ul>
           <li>點擊下方任一按鈕開啟 Google Maps，系統已自動帶入<strong>台 18 線防呆中繼點</strong>。</li>
           <li>按下「開始導航」前看一眼藍色路線編號：確認是 <strong>台18線 (18)</strong>；若出現 <strong>159甲</strong> 或 <strong>嘉130</strong> 就代表被導進狹窄山路！</li>
+          <li><strong>🚧 台 18 線明隧道施工雙向管制：</strong>阿里山公路近期有三處明隧道施作雙向管制，出發前 1～2 天建議查詢公路局即時路況，並把 <strong>Day 2 上園區車程多預留 15～20 分鐘緩衝</strong>。</li>
           <li>1 月下旬下午 2～3 點後隙頂～石棹易起濃霧，遇濃霧開<strong>大燈＋霧燈</strong>（勿開遠光燈），長下坡切 <strong>S / L 低速檔</strong>。</li>
         </ul>
+        <div class="btn-row" style="margin-top:8px;">
+          <a class="pill-btn orange" href="https://168.thb.gov.tw/" target="_blank" rel="noopener">🚧 查詢公路局台 18 線即時路況 ↗</a>
+        </div>
       </div>
 
       <div class="route-cards">
@@ -1406,10 +1424,10 @@
         <div class="route-card">
           <div class="route-head">
             <span class="route-title">③ Day 2 上午：英迪格 ➔ 阿里山遊樂區</span>
-            <span class="tag-badge tag-blue">經石棹加油</span>
+            <span class="tag-badge tag-warn">🚧 留意明隧道管制</span>
           </div>
           <p class="route-path">
-            阿里山英迪格酒店（台18 57.6K）➔ <strong>台灣中油石棹站</strong>（台18 63.5K）➔ 阿里山國家森林遊樂區（約 45～50 分）
+            阿里山英迪格酒店（台18 57.6K）➔ <strong>台灣中油石棹站</strong>（台18 63.5K）➔ 阿里山國家森林遊樂區（原約 45～50 分，<strong>遇施工管制請多預留 15～20 分緩衝</strong>）
           </p>
           <div class="btn-row">
             <a class="pill-btn blue" href="https://www.google.com/maps/dir/?api=1&origin=%E9%98%BF%E9%87%8C%E5%B1%B1%E8%8B%B1%E8%BF%AA%E6%A0%BC%E9%85%92%E5%BA%97&destination=%E9%98%BF%E9%87%8C%E5%B1%B1%E5%9C%8B%E5%AE%B6%E6%A3%AE%E6%9E%97%E9%81%8A%E6%A8%82%E5%8D%80&waypoints=%E5%8F%B0%E7%81%A3%E4%B8%AD%E6%B2%B9%E7%9F%B3%E6%A3%B9%E7%AB%99&travelmode=driving" target="_blank" rel="noopener">🧭 一鍵開啟 Day 2 上園區導航 ↗</a>
@@ -1568,15 +1586,16 @@
 
       <!-- Day 2 Plan Switcher -->
       <div class="plan-tabs" role="tablist" aria-label="Day 2 行程方案切換">
-        <button class="plan-tab active" data-group="d2" data-target="d2-plan-a" type="button">🌲 方案 A：經典森林放鬆<br /><small>（下山順遊佐一茶屋）</small></button>
+        <button class="plan-tab active" data-group="d2" data-target="d2-plan-a" type="button">🌲 方案 A：經典森林放鬆<br /><small>（含水山備選＆佐一茶屋）</small></button>
         <button class="plan-tab" data-group="d2" data-target="d2-plan-b" type="button">🥾 方案 B：眠月線健行<br /><small>（抽中許可證必走）</small></button>
       </div>
 
       <div class="tip-strip">
-        <div class="tip-strip-title">🧭 Day 2 上園區防呆路線（台 18 線 57.6K ➔ 89K）</div>
-        鎖定中繼點「台灣中油石棹站」（順便加滿油、買熱飲），沿台 18 線一路順開約 45～50 分鐘即可抵達園區大門。
+        <div class="tip-strip-title">🧭 Day 2 上園區防呆路線＆🚧 施工管制提醒（57.6K ➔ 89K）</div>
+        鎖定中繼點「台灣中油石棹站」（加滿油、買熱飲），沿台 18 線原車程約 45～50 分鐘；<strong>近期公路有三處明隧道施作雙向管制，建議多抓 15～20 分鐘緩衝</strong>並於出發前查即時路況。
         <div class="btn-row" style="margin-top:8px;">
           <a class="pill-btn blue" href="https://www.google.com/maps/dir/?api=1&origin=%E9%98%BF%E9%87%8C%E5%B1%B1%E8%8B%B1%E8%BF%AA%E6%A0%BC%E9%85%92%E5%BA%97&destination=%E9%98%BF%E9%87%8C%E5%B1%B1%E5%9C%8B%E5%AE%B6%E6%A3%AE%E6%9E%97%E9%81%8A%E6%A8%82%E5%8D%80&waypoints=%E5%8F%B0%E7%81%A3%E4%B8%AD%E6%B2%B9%E7%9F%B3%E6%A3%B9%E7%AB%99&travelmode=driving" target="_blank" rel="noopener">🧭 英迪格 ➔ 石棹中油 ➔ 阿里山園區 ↗</a>
+          <a class="pill-btn orange" href="https://168.thb.gov.tw/" target="_blank" rel="noopener">🚧 即時路況 ↗</a>
         </div>
       </div>
 
@@ -1600,26 +1619,41 @@
           <div class="stop-row">
             <div class="cat-dot cat-stay">住</div>
             <div class="stop-main">
-              <span class="stop-time" data-editable="d2a-t2">09:00</span>
+              <span class="stop-time" data-editable="d2a-t2">08:45 – 09:00</span>
               <h3 class="stop-name"><span data-editable="d2a-n2">退房並先寄放行李至阿里山英迪格</span></h3>
-              <p class="stop-desc" data-editable="d2a-d2">兩間就在隔壁（龍頭 28 號 ➔ 20 號）！先把大行李寄放在英迪格櫃台，輕鬆出發前往森林遊樂區。</p>
+              <p class="stop-desc" data-editable="d2a-d2">兩間就在隔壁（龍頭 28 號 ➔ 20 號）！先把大行李寄放在英迪格櫃台，提早一點出發緩衝明隧道管制。</p>
             </div>
             <div class="stop-action">
               <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E9%98%BF%E9%87%8C%E5%B1%B1%E8%8B%B1%E8%BF%AA%E6%A0%BC%E9%85%92%E5%BA%97" target="_blank" rel="noopener">Google</a>
             </div>
           </div>
 
-          <div class="arrow-divider"><span class="arrow-icon">↓</span><span class="transit-pill">開車・約 45–50 分（經台灣中油石棹站）</span></div>
+          <div class="arrow-divider"><span class="arrow-icon">↓</span><span class="transit-pill">開車・約 50–65 分（含明隧道管制緩衝）</span></div>
 
           <div class="stop-row">
             <div class="cat-dot cat-play">玩</div>
             <div class="stop-main">
               <span class="stop-time" data-editable="d2a-t3">09:45 – 13:15</span>
               <h3 class="stop-name"><span data-editable="d2a-n3">阿里山國家森林遊樂區（省力經典線）</span><button class="status-pill" data-status-id="st-park" data-status="unbooked" type="button">未訂</button></h3>
-              <p class="stop-desc" data-editable="d2a-d3">買純入園電子票掃碼入園！<strong>沼平線／神木線小火車當天現場購票即可（免提前搶票）</strong>：阿里山站搭沼平線上去 ➔ 順下坡逛天空步道、姊妹潭、受鎮宮、巨木群棧道 ➔ 神木車站搭小火車返站。（選配：下午可加搭 <strong>栩悅號</strong> 阿里山↔二萬平晚霞往復）</p>
+              <p class="stop-desc" data-editable="d2a-d3">刷「森林好好玩」純入園電子票 QR Code <strong>可免 100 元小型車停車費</strong>！<strong>沼平線／神木線小火車當天現場買即可</strong>：阿里山站搭沼平線上去 ➔ 順下坡逛天空步道、姊妹潭、受鎮宮、巨木群棧道 ➔ 神木車站搭小火車返站（走累了也可在受鎮宮搭隨到隨走電動遊園車回遊客中心；園區內 7-11、沼平站、受鎮宮皆有食物補給）。</p>
             </div>
             <div class="stop-action">
               <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E9%98%BF%E9%87%8C%E5%B1%B1%E5%9C%8B%E5%AE%B6%E6%A3%AE%E6%9E%97%E9%81%8A%E6%A8%82%E5%8D%80" target="_blank" rel="noopener">Google</a>
+            </div>
+          </div>
+
+          <!-- Optional Bonus Trail: Shuishan Healing Trail -->
+          <div class="stop-row optional-stop">
+            <div class="cat-dot cat-walk">選</div>
+            <div class="stop-main">
+              <span class="stop-time opt-badge" data-editable="d2a-opt-t">🌲 園區體力充裕備選（沼平站旁・約 1–1.5 小時）</span>
+              <h3 class="stop-name"><span data-editable="d2a-opt-n">水山療癒步道＆1,081 歲水山巨木</span></h3>
+              <p class="stop-desc" data-editable="d2a-opt-d">
+                入口就在沼平車站旁！沿舊鐵軌與杉林慢走（全線平緩好走），沿途有身心靈療癒木樁、仿古木桁架橋、舊月台與園區最大的 <strong>1,081 歲水山巨木</strong>。走回鐵軌出口後，<strong>往左回阿里山車站、往右接沼平車站</strong>續逛姊妹潭與神木群！
+              </p>
+            </div>
+            <div class="stop-action">
+              <a class="map-btn" style="background:#16a34a;" href="https://www.google.com/maps/search/?api=1&query=%E6%B0%B4%E5%B1%B1%E7%99%82%E7%99%92%E6%AD%A5%E9%81%93+%E9%98%BF%E9%87%8C%E5%B1%B1" target="_blank" rel="noopener">水山步道</a>
             </div>
           </div>
 
@@ -1671,23 +1705,23 @@
           <div class="stop-row">
             <div class="cat-dot cat-stay">住</div>
             <div class="stop-main">
-              <span class="stop-time" data-editable="d2b-t1">07:00</span>
+              <span class="stop-time" data-editable="d2b-t1">06:45 – 07:00</span>
               <h3 class="stop-name"><span data-editable="d2b-n1">提早退房・寄放行李至英迪格出發</span></h3>
-              <p class="stop-desc" data-editable="d2b-d1">出發前檢查健行裝備：入園許可證（手機截圖離線存檔）、頭燈、止滑登山鞋、保暖防風外套、雨具、行動糧與足量飲水。</p>
+              <p class="stop-desc" data-editable="d2b-d1">出發前檢查健行裝備：入園許可證（手機截圖離線存檔）、頭燈、止滑登山鞋、保暖防風外套、雨具、行動糧與足量飲水。（提早出門緩衝台 18 線明隧道管制）</p>
             </div>
             <div class="stop-action">
               <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E9%98%BF%E9%87%8C%E5%B1%B1%E8%8B%B1%E8%BF%AA%E6%A0%BC%E9%85%92%E5%BA%97" target="_blank" rel="noopener">Google</a>
             </div>
           </div>
 
-          <div class="arrow-divider"><span class="arrow-icon">↓</span><span class="transit-pill">開車・約 50 分（經台灣中油石棹站補給）</span></div>
+          <div class="arrow-divider"><span class="arrow-icon">↓</span><span class="transit-pill">開車・約 50–65 分（經中油石棹站補給・含管制緩衝）</span></div>
 
           <div class="stop-row">
             <div class="cat-dot cat-play">玩</div>
             <div class="stop-main">
               <span class="stop-time" data-editable="d2b-t2">08:15 – 15:15</span>
               <h3 class="stop-name"><span data-editable="d2b-n2">眠月線秘境健行（沼平車站起登）</span><button class="status-pill" data-status-id="st-mianyue" data-status="pending" type="button">待定</button></h3>
-              <p class="stop-desc" data-editable="d2b-d2">沿廢棄森林鐵道穿越 24 座高空橋樑與 12 座隧道！全程來回約 18～19 公里（需 6～8 小時），須通過一處拉繩崩壁；若想留力氣泡湯，走到精華的「第 22 號橋樑」折返約 5 小時即可完成。（12/23 抽籤）</p>
+              <p class="stop-desc" data-editable="d2b-d2">刷「森林好好玩」純入園電子票免 100 元停車費！沿廢棄森林鐵道穿越 24 座高空橋樑與 12 座隧道（來回 18～19 公里，需 6～8 小時，須通過拉繩崩壁）；若想留力氣泡湯，走到「第 22 號橋樑」折返約 5 小時即可完成。（12/23 抽籤）</p>
             </div>
             <div class="stop-action">
               <a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%E6%B2%BC%E5%B9%B3%E8%BB%8A%E7%AB%99" target="_blank" rel="noopener">沼平車站</a>
@@ -1757,7 +1791,7 @@
         <button class="plan-tab" data-group="d3" data-target="d3-plan-3" type="button">🥖 HANA廚房<br /><small>部落秘境</small></button>
       </div>
 
-      <!-- DAY 3 PLAN 1 (Timetable Corrected: 11:30–12:00 / 13:21–13:50) -->
+      <!-- DAY 3 PLAN 1 -->
       <div class="plan-pane active" id="d3-plan-1">
         <div class="timeline" data-list="d3-plan-1">
           <div class="stop-row">
@@ -1938,7 +1972,7 @@
         </div>
 
         <div>
-          <div class="qa-q"><span class="qa-num">Q4</span>最新搶票時間＆購票規則總整理？</div>
+          <div class="qa-q"><span class="qa-num">Q4</span>最新搶票時間＆省錢購票規則總整理？</div>
           <div class="qa-a">
             • <strong>現在就可處理</strong>：自駕租車、HANA 廚房（前 2 個月開放）、栩悅號套票、林業署登記 1/22 眠月線。<br />
             • <strong>12/23 (三)</strong>：1/22 眠月線入園抽籤；特富野飛鼠咖啡開放預約。<br />
@@ -1946,7 +1980,7 @@
             • <strong>12/25 (五) 00:00</strong>：高鐵 1/23 (六) 回程開搶。<br />
             • <strong>12 月下旬（前 2～4 週）</strong>：游芭絲、夢蝶晚餐、佐一茶屋、英迪格 ton'u 粟餐廳、林園製茶古厝茶席。<br />
             • <strong>1/8 (五) 06:00</strong>：林鐵本線 1/23 (六) <strong>奮起湖 ↔ 十字路去回程</strong>（11:30 去 / 13:21 回）開搶！須備妥身分證字號與信用卡，約 10 分鐘內完成線上付款。<br />
-            • <strong>免搶票</strong>：森林遊樂區只單買<strong>純入園電子全票</strong>；園區內<strong>沼平線／神木線小火車當天現場買即可</strong>。
+            • <strong>免搶票＋省 100 元</strong>：在「森林好好玩」只單買<strong>純入園電子全票</strong>（掃 QR Code <strong>免小型車停車費 100 元</strong>，一人代表可買多人票）；園區內<strong>沼平線／神木線小火車當天現場買即可</strong>。
           </div>
         </div>
 
@@ -1965,19 +1999,20 @@
         </div>
 
         <div>
-          <div class="qa-q"><span class="qa-num">Q7</span>台 18 線自駕好開嗎？濃霧與下坡要注意什麼？</div>
+          <div class="qa-q"><span class="qa-num">Q7</span>台 18 線自駕好開嗎？施工管制、濃霧與下坡要注意什麼？</div>
           <div class="qa-a">
             台 18 線是標準寬敞雙線柏油路，在台灣高山公路裡算很好開。真正要注意的是：<br />
-            1. <strong>午後濃霧</strong>：下午 2～3 點後隙頂～石棹常起大霧，請開<strong>大燈＋霧燈</strong>（千萬別開遠光燈會反光），盯著地上反光貓眼慢慢開，盡量避開天黑後跑長途山路。<br />
-            2. <strong>長下坡切低速檔</strong>：下山別全程踩煞車以免過熱，改切 <strong>S 檔 / L 檔</strong>搭配引擎煞車。<br />
-            3. <strong>鎖定台 18 線</strong>：善用上方 5 區防呆導航卡，避開 159 甲與窄小鄉道。
+            1. <strong>🚧 明隧道施工雙向管制</strong>：近期公路上有三處明隧道工程雙向管制，出發前 1～2 天先查公路局即時路況（168.thb.gov.tw），<strong>Day 2 上園區多抓 15～20 分鐘緩衝</strong>。<br />
+            2. <strong>午後濃霧</strong>：下午 2～3 點後隙頂～石棹常起大霧，請開<strong>大燈＋霧燈</strong>（千萬別開遠光燈會反光），盯著地上反光貓眼慢慢開，盡量避開天黑後跑長途山路。<br />
+            3. <strong>長下坡切低速檔</strong>：下山別全程踩煞車以免過熱，改切 <strong>S 檔 / L 檔</strong>搭配引擎煞車。<br />
+            4. <strong>鎖定台 18 線</strong>：善用上方 5 區防呆導航卡，避開 159 甲與窄小鄉道。
           </div>
         </div>
       </div>
     </section>
 
     <footer class="footer">
-      阿里山 3 天 2 夜慢旅手帳｜最終完整版 v3.1<br />
+      阿里山 3 天 2 夜慢旅手帳｜最終完整版 v3.2<br />
       點右上角「✏️ 更新行程」可隨時修改內容、新增景點並匯出最新 index.html ✨
     </footer>
   </main>
@@ -2042,7 +2077,7 @@
 
   <script>
     (function () {
-      var STORAGE_KEY = "alishan_2027_final_v3_1";
+      var STORAGE_KEY = "alishan_2027_final_v3_2";
       var STATUS_CYCLE = [
         { key: "unbooked", label: "未訂" },
         { key: "booked", label: "已訂 ✓" },
@@ -2082,7 +2117,7 @@
       function normalizeState(raw) {
         var base = raw || {};
         return {
-          version: "v3.1",
+          version: "v3.2",
           prep: base.prep || {},
           statuses: base.statuses || {},
           edits: base.edits || {},
@@ -2100,7 +2135,7 @@
           if (!saved) return embedded;
           var parsed = normalizeState(JSON.parse(saved));
           return {
-            version: "v3.1",
+            version: "v3.2",
             prep: Object.assign({}, embedded.prep, parsed.prep),
             statuses: Object.assign({}, embedded.statuses, parsed.statuses),
             edits: Object.assign({}, embedded.edits, parsed.edits),
